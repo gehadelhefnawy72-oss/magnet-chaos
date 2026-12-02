@@ -115,26 +115,7 @@ body.shopOpen #frzBtn,body.shopOpen #frzFx{display:none!important}
 .playbtn{font:inherit;font-size:clamp(28px,7vh,52px);padding:.28em 1.6em;background:var(--hazard);color:var(--asphalt);border:0;border-radius:6px;box-shadow:0 8px 0 #8a6a00,0 0 30px rgba(255,196,0,.35);cursor:pointer;animation:pulsePlay 1.4s ease-in-out infinite;letter-spacing:3px;touch-action:manipulation}
 @keyframes pulsePlay{50%{transform:scale(1.05)}}
 .sctl{font-size:clamp(12px,2.2vh,17px);color:var(--steel);max-width:90vw;line-height:1.5;font-family:'Segoe UI',Tahoma,sans-serif}
-body.ar{font-family:'Segoe UI',Tahoma,'Noto Sans Arabic','Geeza Pro',Arial,sans-serif;font-weight:700}
-body.ar .chip{font-size:21px;line-height:1.5;padding:2px 12px}
-body.ar .chip.big{font-size:34px}
-body.ar #mission{font-size:clamp(14px,2.3vw,22px);line-height:1.5}
-body.ar #banner{font-size:clamp(16px,2.7vw,32px);line-height:1.55;padding:6px 18px}
-body.ar #combo{font-size:clamp(34px,6.2vw,72px);line-height:1.5}
-body.ar #hint{font-size:17px;line-height:1.6}
-body.ar .btn{font-size:20px;line-height:1.4}
-body.ar .ptitle{font-size:32px;line-height:1.4}
-body.ar .row b{font-size:23px;line-height:1.45}
-body.ar .row small{font-size:16px;line-height:1.5}
-body.ar .buy{font-size:20px;line-height:1.4;min-width:104px}
-body.ar .set .buy,body.ar .set .buy.alt{white-space:normal;overflow:hidden;font-size:14px;line-height:1.3;padding:6px 4px}
 #langBtn{white-space:nowrap;padding:6px 12px;line-height:1.3}
-body.ar #langBtn{font-size:16px}
-body.ar .sec{font-size:19px}
-body.ar .sctl{font-size:clamp(14px,2.6vh,20px)}
-@media(max-width:700px){body.ar .ptitle{font-size:24px}body.ar .row b{font-size:20px}}
-@media(orientation:landscape) and (max-height:560px){body.ar .ptitle{font-size:22px}body.ar .row b{font-size:18px}body.ar .row small{font-size:13px}body.ar .buy{font-size:16px;min-width:84px}body.ar .btn{font-size:17px}body.ar .chip{font-size:18px}}
-@media(orientation:landscape) and (max-height:420px){body.ar .ptitle{font-size:19px}body.ar .row b{font-size:16px}body.ar .row small{font-size:12px}body.ar .buy{font-size:14px}body.ar .btn{font-size:15px}}
 /* ---- landscape / 16:9 layout ---- */
 @media(orientation:landscape){.cols{grid-template-columns:1fr 1fr}}
 @media(orientation:landscape) and (max-height:560px){
@@ -174,7 +155,6 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
 .nameBox{display:flex;gap:8px;margin:6px 0 10px}
 .nameBox input{flex:1;min-width:0;font:inherit;font-size:18px;padding:8px 10px;background:#0f0d0c;color:var(--ink);border:2px solid var(--hazard);border-radius:3px;outline:0}
 .lbmsg{display:block;margin:8px 0;color:var(--steel);line-height:1.5;font-family:'Segoe UI',Tahoma,sans-serif;font-size:14px}
-body.ar .lbrow b{font-size:22px}
 .lbh,.lbr{display:grid;grid-template-columns:32px minmax(0,1fr) 38px 66px 24px;gap:4px;align-items:center;padding:7px 6px}
 .lbh{color:var(--steel);font-size:14px;font-family:'Segoe UI',Tahoma,sans-serif}
 .lbh span,.lbr span.c,.lbr span.m,.lbr span.p{text-align:center}
@@ -191,7 +171,6 @@ body.ar .lbrow b{font-size:22px}
 html,body{overscroll-behavior:none}
 .chip{background:rgba(29,26,24,.55);font-size:15px;padding:2px 9px;min-width:90px;border-left-width:4px}
 .chip.big{font-size:26px;transform-origin:left center}
-body.ar .chip{font-size:16px}body.ar .chip.big{font-size:26px}
 .bar{width:96px;height:5px}
 #heat{font-size:17px;letter-spacing:2px}
 #cash.pop{animation:cpop .2s}@keyframes cpop{50%{transform:scale(1.2)}}
@@ -269,7 +248,6 @@ body.boardOpen #rcol{visibility:hidden}
 #pbox .pbtn{font-size:16px!important;padding:6px 10px!important;min-width:0!important;width:100%}
 /* centre messages: smaller and higher so they never cover the play area */
 #combo{top:19%!important;font-size:clamp(18px,3.2vw,34px)!important;opacity:.95;white-space:normal!important;width:max-content;max-width:60vw;line-height:1.2}
-body.ar #combo{font-size:clamp(18px,3.4vw,36px)!important}
 
 /* ===== EXPANSION: modern cartoon UI ===== */
 :root{--asphalt:#161a2b;--hazard:#ffcf3a;--volt:#46d6ff;--cash:#4dff9a;--rust:#ff6a3a;--steel:#9aa6c4;--ink:#f4f6ff}
@@ -382,6 +360,10 @@ body.shopOpen #rcol{visibility:hidden}
 .xside{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .xwrap .xw2{margin:0!important;padding:0 8px;font-size:15px;line-height:1.4}
 .xwrap .xspin{margin:0!important;align-self:center;font-size:22px!important}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+html,body{overscroll-behavior:none;-webkit-touch-callout:none}
+body:not(.touch) #stickBase,body:not(.touch) #touch,body:not(.touch) #magZone{display:none!important}
+.btn,.buy,.pbtn{overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body translate="no" class="notranslate">
@@ -492,8 +474,8 @@ const bridge={
   commercial(cb){if(typeof cb==='function')cb();}
 };
 function resumeAfterAd(){try{if(started&&!shopOpen&&!document.hidden)setPlaying(true);}catch(e){}}
-const LANGS=[['en','English'],['ar','العربية'],['es','Español'],['pt','Português'],['fr','Français']];
-const LCODE=['EN','AR','ES','PT','FR'];
+const LANGS=[['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch']];
+const LCODE=['EN','ES','PT','FR','DE'];
 const isLang=c=>LANGS.some(l=>l[0]===c);
 /* ================= SAVE ================= */
 const KEY='magnetChaosSave_v1';
@@ -505,7 +487,7 @@ function store(){try{save.lastSeen=Date.now();localStorage.setItem(KEY,JSON.stri
 load();
 store();
 const BOOT_SEEN=save.lastSeen||0;if(!save.ft)save.ft={};
-save.lang=((navigator.language||'').toLowerCase().indexOf('ar')===0)?'ar':'en';
+save.lang=(function(){const n=(navigator.language||'en').toLowerCase().slice(0,2);return ['es','pt','fr','de'].indexOf(n)>=0?n:'en';})();
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.langSet&&isLang(o.lang))save.lang=o.lang;}catch(e){}
 setInterval(store,10000);try{document.body.tabIndex=-1;window.focus();document.body.focus({preventScroll:true});}catch(_){}
 addEventListener('beforeunload',store);
@@ -518,7 +500,7 @@ en:{upgrades:'UPGRADES',nitro:'NITRO',magnetBtn:'MAGNET',shop:'UPGRADE YARD',res
  engine:'Engine & Nitro',engineD:'More speed and towing power',crusher:'Mega Crusher',crusherD:'Scrap pays more cash',
  buy:'Buy',max:'MAX',zones:'Zones',unlock:'Unlock',go:'Go',here:'You are here',need:'Needs level',
  active:'active',
- lang:'العربية',sound:'Sound',on:'On',off:'Off',combo:'COMBO',smash:'SMASH!',cop:'COP SMASH',
+ lang:'Language',sound:'Sound',on:'On',off:'Off',combo:'COMBO',smash:'SMASH!',cop:'COP SMASH',
  cash:'ARMORED CASH TRUCK! Crush it for $5,000',surge:'SUPER-CHARGE! 2x radius, 2x cash',meteor:'METEOR SHOWER! Grab the space scrap',
  warnHvy:'WARNING: Armored trucks incoming!',warnAir:'WARNING: Warplanes incoming!',warnTank:'WARNING: Tank attack!',hvySmash:'ARMORED CRUSH!',tankSmash:'TANK SMASH!',hit:'HIT!',
  lvup:'LEVEL UP!',tooBig:'Your magnet is too weak for that',heatUp:'WANTED!',crusherArrow:'Crusher',cashArrow:'$5,000',
@@ -526,20 +508,6 @@ en:{upgrades:'UPGRADES',nitro:'NITRO',magnetBtn:'MAGNET',shop:'UPGRADE YARD',res
  timerSurge:'SURGE',timerBoost:'2x CASH',timerTrial:'GIGA MAGNET',
  sp_armored:'ARMORED CASH TRUCK! Crush it for $2,500 - hit it hard to crack the armor',sp_goldsafe:'GOLDEN VAULT! Crush it for $1,500',sp_drone:'DRONE OVERHEAD! Grab & smash it: +$3,500',
  ar_armored:'$2,500',ar_goldsafe:'$1,500',ar_drone:'$3,500',airSmash:'AIR SMASH!',armorHit:'ARMOR',armorOff:'ARMOR CRACKED!',play:'PLAY',tagline:'Scrapyard Tycoon',goal:'GOAL',m1:'Grab junk with the magnet and drop it in the CRUSHER',m2:'Buy MAGNET POWER in UPGRADES',m3:'Smash two cars in a row for a COMBO',m4:'Reach LEVEL 3',m5:'Unlock',m6:'Max out every upgrade',csp:'Crusher Speed',cspD:'Crushes junk faster',coin:'Coin Magnet',coinD:'+10% cash per level',sup:'Super Magnet',supD:'Pulls from much farther',laser:'Laser Crusher',laserD:'Wider, faster crushing zone',frz:'Time Freeze',frzD:'Freezes cops & drones for 2s (key F)',unlockAt:'Unlocks at level',newUp:'NEW UPGRADE UNLOCKED!',prestige:'PRESTIGE',king:'KING MAGNET',moreCities:'more cities',frzBtn:'FREEZE [F]',sp_boss:'BOSS! Crack the armor and crush it for $20,000',ar_boss:'$20,000',boardT:'Records',rkTitle:'Title',rkLevel:'Total level',rkCash:'Cash',rkTotal:'Total earned',rkCombo:'Best combo',rkCities:'Cities unlocked',rkNow:'Current city',rkFirst:'First time reaching each city',boardNote:'Your personal records on this device.'},
-ar:{upgrades:'التطوير',nitro:'نيترو',magnetBtn:'مغناطيس',shop:'ورشة التطوير',resume:'ارجع للشغل',
- mag2:'نواة المغناطيس',mag2D:'سحب أقوى ومدى أوسع',crush2:'مكبس تيربو',crush2D:'تكسير أسرع بكتير',cash2:'خردة ذهبية',cash2D:'+15% فلوس لكل مستوى',
- magnet:'قوة المغناطيس',magnetD:'سحب أقوى ويرفع خردة أثقل',rope:'الحبل والتأرجح',ropeD:'سلسلة أطول وتأرجح أوسع',
- engine:'المحرك والنيترو',engineD:'سرعة وقوة سحب أكبر',crusher:'المكبس العملاق',crusherD:'الخردة تدفع مالاً أكثر',
- buy:'اشترِ',max:'الحد الأقصى',zones:'المناطق',unlock:'افتح',go:'اذهب',here:'أنت هنا',need:'يتطلب مستوى',
- active:'فعّال',
- lang:'English',sound:'الصوت',on:'يعمل',off:'متوقف',combo:'كومبو',smash:'تحطيم!',cop:'تحطيم شرطة',
- cash:'شاحنة نقود مدرعة! اسحقها لتربح 5000$',surge:'شحن فائق! مدى وربح مضاعف',meteor:'زخة شهب! اجمع الخردة الفضائية',
- warnHvy:'تحذير: شاحنات مدرعة قادمة!',warnAir:'تحذير: طائرات حربية قادمة!',warnTank:'تحذير: هجوم دبابات!',hvySmash:'سحق مدرعة!',tankSmash:'تحطيم دبابة!',hit:'إصابة!',
- lvup:'ارتفع المستوى!',tooBig:'مغناطيسك ضعيف لهذا الجسم',heatUp:'مطلوب!',crusherArrow:'المكبس',cashArrow:'5000$',
- hintK:'WASD / الأسهم: قيادة · مسافة: نيترو · E أو كليك: مغناطيس · B: التطوير',hintT:'اسحب يساراً للقيادة. اضغط مطولاً يمين الشاشة للإمساك وارفع إصبعك للقذف.',
- timerSurge:'شحن',timerBoost:'مال x2',timerTrial:'مغناطيس عملاق',
- sp_armored:'شاحنة نقود مدرعة! اسحقها لتربح 2500$ - اضربها بقوة لكسر الدرع',sp_goldsafe:'خزنة ذهبية! اسحقها لتربح 1500$',sp_drone:'طائرة درون! أمسكها وحطمها: +3500$',
- ar_armored:'2500$',ar_goldsafe:'1500$',ar_drone:'3500$',airSmash:'تحطيم جوي!',armorHit:'درع',armorOff:'انكسر الدرع!',play:'العب',tagline:'إمبراطور الخردة',goal:'الهدف',m1:'امسك الخردة بالمغناطيس وارمِها في المكبس',m2:'اشترِ قوة المغناطيس من التطوير',m3:'حطّم سيارتين ورا بعض لتحصل على كومبو',m4:'اوصل للمستوى 3',m5:'افتح',m6:'طوّر كل شيء للحد الأقصى',csp:'سرعة التكسير',cspD:'يكسّر الخردة أسرع',coin:'مغناطيس العملات',coinD:'+10% فلوس لكل مستوى',sup:'المغناطيس الخارق',supD:'يسحب من بعيد جداً',laser:'مكسّر الليزر',laserD:'منطقة تكسير أوسع وأسرع',frz:'تجميد الزمن',frzD:'يجمّد الشرطة والدرون ثانيتين (زر F)',unlockAt:'يفتح عند المستوى',newUp:'تطوير جديد اتفتح!',prestige:'بريستيج',king:'ملك المغناطيس',moreCities:'مدينة أخرى',frzBtn:'تجميد [F]',sp_boss:'زعيم! اكسر الدرع واسحقه لتربح 20000$',ar_boss:'20000$',boardT:'الأرقام القياسية',rkTitle:'اللقب',rkLevel:'المستوى الكلي',rkCash:'الفلوس',rkTotal:'إجمالي الأرباح',rkCombo:'أعلى كومبو',rkCities:'المدن المفتوحة',rkNow:'المدينة الحالية',rkFirst:'أول مرة وصلت لكل مدينة',boardNote:'أرقامك الشخصية على هذا الجهاز.'}
 };
 Object.assign(L.en,{
  nit:'Nitro Tank',nitD:'Nitro lasts longer and refills faster',
@@ -552,21 +520,8 @@ Object.assign(L.en,{
  lbEmpty:'No players yet. Be the first!',lbTitle:'TOP 10 SCRAP KINGS',lbSub:'Global tournament · only the best stay on top',lbYou:'You',lbScore:'Score',lbCities:'Cities',lbPlayer:'Player',lbTaken:'This name is already taken, pick another one',lbEnter:'Enter unique name',lbNote:'Ranked by total cash earned. Only the best 10 players are shown.',
  lbShort:'Name must be 2 to 14 characters',lbPick:'Pick a name to enter the championship'
 });
-Object.assign(L.ar,{
- nit:'خزان النيترو',nitD:'النيترو يدوم أطول ويتعبّأ أسرع',
- cmb:'ملك الكومبو',cmbD:'كومبو أطول ومضاعف أكبر',
- lucky:'الصندوق المحظوظ',luckyD:'الصندوق الذهبي يأتي أسرع ويدفع أكثر',
- lbTop:'أفضل 10',lbMine:'أرقامي',lbName:'اسمك',lbSave:'حفظ',lbChange:'تغيير الاسم',
- lbJoin:'ادخل البطولة! اضغط على الكأس واكتب اسمك',
- lbLoad:'جارٍ التحميل...',lbErr:'تعذّر الاتصال بالترتيب. المعروض آخر قائمة محفوظة.',
- lbOff:'الترتيب العالمي غير متصل بعد. المعروض لهذا الجهاز فقط.',
- lbEmpty:'لا يوجد لاعبون بعد. كن الأول!',lbTitle:'أفضل 10 ملوك الخردة',lbSub:'بطولة عالمية · الأفضل بس هو اللي يفضل فوق',lbYou:'أنت',lbScore:'النقاط',lbCities:'المدن',lbPlayer:'اللاعب',lbTaken:'الاسم ده مأخوذ، اختار اسم تاني',lbEnter:'اكتب اسم مميز',lbNote:'الترتيب حسب إجمالي الفلوس المكتسبة. يظهر أفضل 10 لاعبين فقط.',
- lbShort:'الاسم من 2 إلى 14 حرفاً',lbPick:'اختر اسماً لتدخل البطولة'
-});
 Object.assign(L.en,{hintT:'Touch & drag anywhere to drive. The magnet grabs automatically - drop junk into the CRUSHER!',magnetBtn:'FLING',haptics:'Haptics',w1:'NICE!',w2:'GREAT!',w3:'AWESOME!',w4:'UNSTOPPABLE!',q1:'Crush {n} vehicles',q2:'Earn ${n}'});
-Object.assign(L.ar,{hintT:'المس واسحب في أي مكان للقيادة. المغناطيس يمسك تلقائياً - ارمِ الخردة في المكبس!',magnetBtn:'قذف',haptics:'اهتزاز',w1:'حلو!',w2:'رائع!',w3:'خرافي!',w4:'لا يُوقَف!',q1:'حطّم {n} مركبة',q2:'اكسب {n}$'});
 Object.assign(L.en,{gfx:'Graphics',dailyT:'DAILY REWARD',day:'Day',claim:'CLAIM',offT:'WELCOME BACK!',offTxt:'Your machines collected {n} while you were away!',collect:'COLLECT',watchAd:'Watch Ad',adBonus:'Watch Ad: +${n}',freeNitro:'FREE NITRO',rotHint:'Rotate your device to switch the view',langT:'Language',goldChest:'GOLDEN CHEST!',chest2:'GOLDEN CHEST',questDone:'QUEST DONE!',lv:'LV'});
-Object.assign(L.ar,{gfx:'الرسومات',dailyT:'المكافأة اليومية',day:'اليوم',claim:'استلم',offT:'أهلاً بعودتك!',offTxt:'ماكيناتك جمعت {n} أثناء غيابك!',collect:'اجمع',watchAd:'شاهد إعلان',adBonus:'شاهد إعلان: +${n}',freeNitro:'نيترو مجاني',rotHint:'لف جهازك لتبديل العرض',langT:'اللغة',goldChest:'صندوق ذهبي!',chest2:'صندوق ذهبي',questDone:'مهمة منجزة!',lv:'مستوى'});
 L.es=Object.assign({},L.en,{gfx:'Gráficos',upgrades:'MEJORAS',nitro:'NITRO',magnetBtn:'LANZAR',shop:'TALLER DE MEJORAS',resume:'Volver al trabajo',
  mag2:'Núcleo del imán',mag2D:'Atracción más fuerte y amplia',crush2:'Triturador turbo',crush2D:'Tritura aún más rápido',cash2:'Chatarra dorada',cash2D:'+15% de dinero por nivel',
  magnet:'Potencia del imán',magnetD:'Más atracción, levanta chatarra más pesada',rope:'Cuerda y balanceo',ropeD:'Cadena más larga y golpes más amplios',
@@ -630,9 +585,32 @@ L.fr=Object.assign({},L.en,{gfx:'Graphismes',upgrades:'AMÉLIORATIONS',nitro:'NI
  lbTop:'Top 10',lbMine:'Mes records',lbName:'Votre nom',lbSave:'Enregistrer',lbChange:'Changer de nom',lbJoin:'Rejoignez le championnat ! Touchez le trophée et saisissez votre nom',lbLoad:'Chargement...',lbErr:'Impossible d\'accéder au classement. Affichage de la dernière liste enregistrée.',lbOff:'Le classement en ligne n\'est pas encore connecté. Seul cet appareil est affiché.',lbEmpty:'Aucun joueur pour l\'instant. Soyez le premier !',lbTitle:'TOP 10 ROIS DE LA FERRAILLE',lbSub:'Tournoi mondial · seuls les meilleurs restent en haut',lbYou:'Vous',lbScore:'Score',lbCities:'Villes',lbPlayer:'Joueur',lbTaken:'Ce nom est déjà pris, choisissez-en un autre',lbEnter:'Saisissez un nom unique',lbNote:'Classé selon l\'argent total gagné. Seuls les 10 meilleurs sont affichés.',lbShort:'Le nom doit comporter de 2 à 14 caractères',lbPick:'Choisissez un nom pour entrer dans le championnat',
  haptics:'Vibrations',w1:'BIEN !',w2:'SUPER !',w3:'GÉNIAL !',w4:'INARRÊTABLE !',q1:'Écrasez {n} véhicules',q2:'Gagnez {n} $',
  dailyT:'RÉCOMPENSE QUOTIDIENNE',day:'Jour',claim:'RÉCUPÉRER',offT:'BON RETOUR !',offTxt:'Vos machines ont récolté {n} pendant votre absence !',collect:'COLLECTER',watchAd:'Voir une pub',adBonus:'Voir une pub : +${n}',freeNitro:'NITRO GRATUIT',rotHint:'Tournez votre appareil pour changer d\'affichage',langT:'Langue',goldChest:'COFFRE DORÉ !',chest2:'COFFRE DORÉ',questDone:'MISSION ACCOMPLIE !',lv:'NIV'});
-Object.assign(L.en,{megaCop:'MEGA COP SMASH BONUS!'});Object.assign(L.ar,{megaCop:'مكافأة تحطيم الشرطة الضخمة!'});L.es.megaCop='¡MEGA BONUS POR APLASTAR POLICÍA!';L.pt.megaCop='MEGA BÔNUS DE ESMAGAR POLÍCIA!';L.fr.megaCop='MÉGA BONUS ÉCRASEMENT POLICE !';
+Object.assign(L.en,{megaCop:'MEGA COP SMASH BONUS!'});L.es.megaCop='¡MEGA BONUS POR APLASTAR POLICÍA!';L.pt.megaCop='MEGA BÔNUS DE ESMAGAR POLÍCIA!';L.fr.megaCop='MÉGA BONUS ÉCRASEMENT POLICE !';
+L.en.rare='RARE FIND!';L.es.rare='¡HALLAZGO RARO!';L.pt.rare='ACHADO RARO!';L.fr.rare='TROUVAILLE RARE !';
+L.de=Object.assign({},L.en,{gfx:'Grafik',upgrades:'UPGRADES',nitro:'NITRO',magnetBtn:'WERFEN',shop:'UPGRADE-WERKSTATT',resume:'Zurück an die Arbeit',
+ mag2:'Magnetkern',mag2D:'Noch stärkerer, breiterer Sog',crush2:'Turbo-Brecher',crush2D:'Zerquetscht noch schneller',cash2:'Goldschrott',cash2D:'+15 % Geld pro Stufe',
+ magnet:'Magnetkraft',magnetD:'Mehr Sog, hebt schwereren Schrott',rope:'Seil & Schwung',ropeD:'Längere Kette, weitere Schwünge',
+ engine:'Motor & Nitro',engineD:'Mehr Tempo und Zugkraft',crusher:'Mega-Brecher',crusherD:'Schrott bringt mehr Geld',
+ buy:'Kaufen',max:'MAX',zones:'Zonen',unlock:'Freischalten',go:'Los',here:'Du bist hier',need:'Benötigt Level',active:'aktiv',
+ lang:'Sprache',sound:'Ton',on:'An',off:'Aus',combo:'KOMBO',smash:'ZERSCHMETTERT!',cop:'POLIZEI ZERSCHMETTERT',
+ cash:'GEPANZERTER GELDTRANSPORTER! Zerquetsche ihn für 5.000 $',surge:'SUPERLADUNG! Doppelter Radius, doppeltes Geld',meteor:'METEORITENREGEN! Schnapp dir den Weltraumschrott',
+ warnHvy:'WARNUNG: Gepanzerte Laster im Anmarsch!',warnAir:'WARNUNG: Kampfflugzeuge im Anmarsch!',warnTank:'WARNUNG: Panzerangriff!',hvySmash:'PANZERUNG GEKNACKT!',tankSmash:'PANZER ZERSCHMETTERT!',hit:'TREFFER!',
+ lvup:'LEVEL AUF!',tooBig:'Dein Magnet ist dafür zu schwach',heatUp:'GESUCHT!',crusherArrow:'Brecher',
+ hintK:'WASD / Pfeile: fahren · LEERTASTE: Nitro · E / Klick: Magnet · F: Einfrieren · B: Upgrades',hintT:'Berühren und ziehen zum Fahren. Der Magnet greift automatisch: Wirf Schrott in den BRECHER!',
+ timerSurge:'LADUNG',timerBoost:'2x GELD',timerTrial:'GIGA-MAGNET',
+ sp_armored:'GEPANZERTER GELDTRANSPORTER! Zerquetsche ihn für 2.500 $ - schlag fest zu, um die Panzerung zu knacken',sp_goldsafe:'GOLDTRESOR! Zerquetsche ihn für 1.500 $',sp_drone:'DROHNE ÜBER DIR! Schnapp und zerschmettere sie: +3.500 $',
+ airSmash:'LUFT-SMASH!',armorHit:'PANZERUNG',armorOff:'PANZERUNG GEKNACKT!',play:'SPIELEN',tagline:'Schrottplatz-Tycoon',goal:'ZIEL',
+ m1:'Schnapp Schrott mit dem Magneten und wirf ihn in den BRECHER',m2:'Kaufe MAGNETKRAFT in den UPGRADES',m3:'Zerschmettere zwei Autos hintereinander für eine KOMBO',m4:'Erreiche LEVEL 3',m5:'Schalte frei',m6:'Maxe jedes Upgrade',
+ csp:'Brechertempo',cspD:'Zerquetscht Schrott schneller',coin:'Münzmagnet',coinD:'+10 % Geld pro Stufe',sup:'Supermagnet',supD:'Zieht aus viel größerer Entfernung an',laser:'Laser-Brecher',laserD:'Breitere, schnellere Brechzone',frz:'Zeitstopp',frzD:'Friert Polizei & Drohnen 2 s ein (Taste F)',
+ unlockAt:'Freigeschaltet ab Level',newUp:'NEUES UPGRADE FREIGESCHALTET!',prestige:'PRESTIGE',king:'MAGNETKÖNIG',moreCities:'weitere Städte',frzBtn:'EINFRIEREN [F]',
+ sp_boss:'BOSS! Knacke die Panzerung und zerquetsche ihn für 20.000 $',boardT:'Rekorde',rkTitle:'Titel',rkLevel:'Gesamtlevel',rkCash:'Geld',rkTotal:'Gesamt verdient',rkCombo:'Beste Kombo',rkCities:'Freigeschaltete Städte',rkNow:'Aktuelle Stadt',rkFirst:'Erstes Erreichen jeder Stadt',boardNote:'Deine persönlichen Rekorde auf diesem Gerät.',
+ nit:'Nitrotank',nitD:'Nitro hält länger und lädt schneller',cmb:'Kombo-König',cmbD:'Längere Kombos und höherer Multiplikator',lucky:'Glückstruhe',luckyD:'Die goldene Truhe kommt früher und zahlt mehr',
+ lbTop:'Top 10',lbMine:'Meine Rekorde',lbName:'Dein Name',lbSave:'Speichern',lbChange:'Namen ändern',lbJoin:'Nimm an der Meisterschaft teil! Tippe auf den Pokal und gib deinen Namen ein',lbLoad:'Lädt...',lbErr:'Rangliste nicht erreichbar. Zuletzt gespeicherte Liste wird angezeigt.',lbOff:'Online-Rangliste noch nicht verbunden. Nur dieses Gerät wird angezeigt.',lbEmpty:'Noch keine Spieler. Sei der Erste!',lbTitle:'TOP 10 SCHROTTKÖNIGE',lbSub:'Weltturnier · nur die Besten bleiben oben',lbYou:'Du',lbScore:'Punkte',lbCities:'Städte',lbPlayer:'Spieler',lbTaken:'Dieser Name ist vergeben, wähle einen anderen',lbEnter:'Eindeutigen Namen eingeben',lbNote:'Gereiht nach gesamt verdientem Geld. Nur die besten 10 Spieler werden angezeigt.',lbShort:'Der Name muss 2 bis 14 Zeichen lang sein',lbPick:'Wähle einen Namen für die Meisterschaft',
+ haptics:'Vibration',w1:'SCHÖN!',w2:'KLASSE!',w3:'WAHNSINN!',w4:'UNAUFHALTSAM!',q1:'Zerquetsche {n} Fahrzeuge',q2:'Verdiene {n} $',
+ dailyT:'TÄGLICHE BELOHNUNG',day:'Tag',claim:'ABHOLEN',offT:'WILLKOMMEN ZURÜCK!',offTxt:'Deine Maschinen haben {n} gesammelt, während du weg warst!',collect:'EINSAMMELN',rotHint:'Drehe dein Gerät, um die Ansicht zu wechseln',langT:'Sprache',goldChest:'GOLDENE TRUHE!',chest2:'GOLDENE TRUHE',questDone:'QUEST ERLEDIGT!',lv:'LV',megaCop:'MEGA-POLIZEI-SMASH-BONUS!',
+ rare:'SELTENER FUND!',rareB:'+{n} $ BONUS!'});
 const S=()=>L[save.lang]||L.en;
-const isRTL=()=>save.lang==='ar';
+const isRTL=()=>false;
 const isTouch=(matchMedia&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window);
 let LITE=save.lite===true; /* LITE = flat 2D top-down graphics for weak phones */
 if(/[?&]lite=1/.test(location.search))LITE=true;if(/[?&]lite=0/.test(location.search))LITE=false;
@@ -685,6 +663,16 @@ const T={
  drone:{tier:1,r:20,v:0,c:'#2b3138',k:'drone',special:1,drone:1},
   boss:{tier:4,r:42,v:20000,c:'#8a1c2b',k:'van',armored:1,special:1,heavy:3,boss:1}
 };
+Object.assign(T,{
+ truck:{tier:3,r:32,v:700,c:'#ff7a1a',k:'van'},
+ racecar:{tier:2,r:21,v:520,c:'#ff3b6b',k:'car'},
+ plane:{tier:4,r:48,v:3000,c:'#4fc3f7',k:'jet'},
+ shuttle:{tier:4,r:46,v:5200,c:'#ffffff',k:'jet'},
+ ufo:{tier:3,r:30,v:2600,c:'#7cff6b',k:'ufo'},
+ chest:{tier:2,r:18,v:6000,c:'#ffd23f',k:'chest',rare:1},
+ magorb:{tier:1,r:15,v:3500,c:'#35e0ff',k:'magorb',rare:1}
+});
+let SESS=Math.random()*360;
 /* ===== bright daylight city themes ===== */
 const TH2={
  city:{bg:'#b4bcc5',grid:'#c4ccd4',road:'#6f7885',roofs:['#ff7b6b','#ffb347','#5fd0ff','#8be28b','#c79bff','#ffd966'],prop:['tree','tree','tree'],pc:'#4fbf5a'},
@@ -706,15 +694,15 @@ const CTH={};
 const CLM={Tokyo:'tower',Osaka:'pagoda',Seoul:'tower',Beijing:'pagoda',Shanghai:'tower',Chongqing:'pagoda',Tianjin:'pagoda',Wuhan:'pagoda',Guangzhou:'tower',Paris:'tower',London:'clock',Berlin:'gate',Madrid:'gate',Istanbul:'dome',Baghdad:'dome',Dubai:'spire',Riyadh:'spire',Tehran:'tower',Karachi:'dome',Lahore:'dome',Delhi:'gate',Mumbai:'gate',Dhaka:'dome',Kolkata:'dome',Chennai:'pagoda',Bangalore:'spire',Hyderabad:'dome','New York':'statue','Rio de Janeiro':'statue',Moscow:'dome',Toronto:'tower','Mexico City':'pyramid',Lima:'pyramid',Bogota:'pyramid',Jakarta:'pagoda',Manila:'dome',Bangkok:'pagoda','Mars City':'dome',Lagos:'spire','Buenos Aires':'gate','Los Angeles':'spire'};
 const ZLM=['','cluster','tower','gate','spire'],ZTH=['','city','airport','base','cyber'];
 const ZONES=[
- {n:{en:'Rusty Scrapyard',ar:'ساحة الخردة الصدئة'},cost:0,lvl:1,bg:'#a8a398',grid:'#b5b0a5',pool:[['barrel',4],['bike',3],['compact',4],['sedan',3],['safe',1.4],['vending',.8],['van',.8]]},
- {n:{en:'Downtown Traffic',ar:'وسط المدينة'},cost:2500,lvl:2,bg:'#34383d',grid:'#3e4348',pool:[['compact',3],['sedan',4],['taxi',3],['van',2],['bus',1.3],['vending',1],['bike',2]]},
- {n:{en:'Airport Runway',ar:'مدرج المطار'},cost:15000,lvl:5,bg:'#464c4f',grid:'#50575b',pool:[['cart',3],['van',2],['fuel',1.4],['bus',1],['heli',1],['jet',1.1]]},
- {n:{en:'Military Base',ar:'القاعدة العسكرية'},cost:80000,lvl:10,bg:'#3f4a33',grid:'#48553b',pool:[['jeep',4],['missile',3],['tank',1.6],['van',1],['heli',.8]]},
- {n:{en:'Cyber Neon City',ar:'مدينة النيون'},cost:350000,lvl:16,bg:'#150d2b',grid:'#2a1b52',pool:[['neoncar',4],['hover',3],['core',3],['robot',1.2],['vending',1]]}
+ {n:{en:'Rusty Scrapyard'},cost:0,lvl:1,bg:'#a8a398',grid:'#b5b0a5',pool:[['barrel',4],['bike',3],['compact',4],['sedan',3],['safe',1.4],['vending',.8],['van',.8]]},
+ {n:{en:'Downtown Traffic'},cost:2500,lvl:2,bg:'#34383d',grid:'#3e4348',pool:[['compact',3],['sedan',4],['taxi',3],['van',2],['bus',1.3],['vending',1],['bike',2]]},
+ {n:{en:'Airport Runway'},cost:15000,lvl:5,bg:'#464c4f',grid:'#50575b',pool:[['cart',3],['van',2],['fuel',1.4],['bus',1],['heli',1],['jet',1.1]]},
+ {n:{en:'Military Base'},cost:80000,lvl:10,bg:'#3f4a33',grid:'#48553b',pool:[['jeep',4],['missile',3],['tank',1.6],['van',1],['heli',.8]]},
+ {n:{en:'Cyber Neon City'},cost:350000,lvl:16,bg:'#150d2b',grid:'#2a1b52',pool:[['neoncar',4],['hover',3],['core',3],['robot',1.2],['vending',1]]}
 ];
-ZONES.forEach((z,i)=>Object.assign(z.n,{es:['Chatarrería oxidada','Tráfico del centro','Pista del aeropuerto','Base militar','Ciudad Neón Cyber'][i],pt:['Ferro-velho enferrujado','Trânsito no centro','Pista do aeroporto','Base militar','Cidade Neon Cyber'][i],fr:['Casse rouillée','Trafic du centre-ville','Piste de l\'aéroport','Base militaire','Cité Cyber Néon'][i]}));
+ZONES.forEach((z,i)=>Object.assign(z.n,{de:['Rostiger Schrottplatz','Stadtverkehr','Flughafen-Rollfeld','Militärbasis','Cyber-Neonstadt'][i],es:['Chatarrería oxidada','Tráfico del centro','Pista del aeropuerto','Base militar','Ciudad Neón Cyber'][i],pt:['Ferro-velho enferrujado','Trânsito no centro','Pista do aeroporto','Base militar','Cidade Neon Cyber'][i],fr:['Casse rouillée','Trafic du centre-ville','Piste de l\'aéroport','Base militaire','Cité Cyber Néon'][i]}));
 (()=>{
-  const CD=[["Tokyo", "طوكيو"], ["Delhi", "دلهي"], ["Shanghai", "شنغهاي"], ["Sao Paulo", "ساو باولو"], ["Mexico City", "مكسيكو سيتي"], ["Dhaka", "دكا"], ["Beijing", "بكين"], ["Mumbai", "مومباي"], ["Osaka", "أوساكا"], ["Karachi", "كراتشي"], ["Chongqing", "تشونغتشينغ"], ["Istanbul", "اسطنبول"], ["Buenos Aires", "بوينس آيرس"], ["Kolkata", "كولكاتا"], ["Lagos", "لاجوس"], ["Manila", "مانيلا"], ["Guangzhou", "قوانغتشو"], ["Rio de Janeiro", "ريو دي جانيرو"], ["Lahore", "لاهور"], ["Bangalore", "بنغالور"], ["Moscow", "موسكو"], ["Bogota", "بوغوتا"], ["Paris", "باريس"], ["Jakarta", "جاكرتا"], ["Lima", "ليما"], ["Bangkok", "بانكوك"], ["Seoul", "سيول"], ["London", "لندن"], ["Tehran", "طهران"], ["New York", "نيويورك"], ["Hong Kong", "هونغ كونغ"], ["Baghdad", "بغداد"], ["Riyadh", "الرياض"], ["Singapore", "سنغافورة"], ["Dubai", "دبي"], ["Los Angeles", "لوس أنجلوس"], ["Madrid", "مدريد"], ["Toronto", "تورنتو"], ["Berlin", "برلين"], ["Mars City", "مدينة المريخ"]];
+  const CD=[["Tokyo"], ["Delhi"], ["Shanghai"], ["Sao Paulo"], ["Mexico City"], ["Dhaka"], ["Beijing"], ["Mumbai"], ["Osaka"], ["Karachi"], ["Chongqing"], ["Istanbul"], ["Buenos Aires"], ["Kolkata"], ["Lagos"], ["Manila"], ["Guangzhou"], ["Rio de Janeiro"], ["Lahore"], ["Bangalore"], ["Moscow"], ["Bogota"], ["Paris"], ["Jakarta"], ["Lima"], ["Bangkok"], ["Seoul"], ["London"], ["Tehran"], ["New York"], ["Hong Kong"], ["Baghdad"], ["Riyadh"], ["Singapore"], ["Dubai"], ["Los Angeles"], ["Madrid"], ["Toronto"], ["Berlin"], ["Mars City"]];
   const TH=[['taxi','sedan','compact','van','bus','vending','bike'],['jeep','van','fuel','cart','bike','sedan'],['jet','heli','cart','fuel','bus','van'],['tank','missile','jeep','heli','van'],['neoncar','hover','core','robot','vending']];
   const hex=(h,s,l)=>{s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))));};return '#'+[f(0),f(8),f(4)].map(v=>v.toString(16).padStart(2,'0')).join('');};
   CD.forEach((c,j)=>{
@@ -725,15 +713,16 @@ ZONES.forEach((z,i)=>Object.assign(z.n,{es:['Chatarrería oxidada','Tráfico del
     else{const h=(i*47)%360;bg=hex(h,22,22);grid=hex(h,26,31);}
     const pool=TH[th].map(n=>[n,+(1+rr()*3).toFixed(2)]);
     const cv_=8e5*Math.pow(45e6/8e5,(i-5)/39),cm_=Math.pow(10,Math.floor(Math.log10(cv_))-1);
-    ZONES.push({n:{en:c[0],ar:c[1]},cost:Math.round(cv_/cm_)*cm_,lvl:Math.min(95,16+Math.round((i-4)*1.5)),bg,grid,pool});
+    ZONES.push({n:{en:c[0]},cost:Math.round(cv_/cm_)*cm_,lvl:Math.min(95,16+Math.round((i-4)*1.5)),bg,grid,pool});
   });
-  ZONES.forEach((z,i)=>{if(i<1)return;const nm=i<5?'':CD[i-5][0];z.th=i<5?ZTH[i]:(CTH[nm]||'city');z.lm=i<5?ZLM[i]:(CLM[nm]||'cluster');});
+  ZONES.forEach((z,i)=>{['es','pt','fr','de'].forEach(l=>{if(!z.n[l])z.n[l]=z.n.en;});if(i<1)return;const nm=i<5?'':CD[i-5][0];z.th=i<5?ZTH[i]:(CTH[nm]||'city');z.lm=i<5?ZLM[i]:(CLM[nm]||'cluster');});
   {const dk=(h,f)=>{const n=parseInt(h.slice(1),16),m=v=>Math.max(0,Math.round(v*(1-f)));return '#'+[m(n>>16),m((n>>8)&255),m(n&255)].map(v=>v.toString(16).padStart(2,'0')).join('');};
    if(TH2.cyber.bg!=='#150d2b'){TH2.cyber.bg='#150d2b';TH2.cyber.grid='#4a2fa0';TH2.cyber.road='#2a1b52';}
    for(const k in TH2){if(TH2[k].dk)continue;TH2[k].dk=1;if(k!=='cyber'){TH2[k].bg=dk(TH2[k].bg,.1);TH2[k].grid=dk(TH2[k].grid,.1);}}
    ZONES.forEach((z,i)=>{if(i<1)return;z.bg=TH2[z.th].bg;z.grid=TH2[z.th].grid;});}
 
 
+  ZONES.forEach((z,i)=>{if(i<1)return;z.pool=z.pool.concat([['racecar',.8]]);if(i>=2)z.pool.push(['truck',.8]);if(i>=2)z.pool.push(['plane',.5]);if(i>=4)z.pool.push(['ufo',.6]);if(i>=10)z.pool.push(['shuttle',.45]);});
   while(save.zones.length<ZONES.length)save.zones.push(false);
   if(!save.firsts)save.firsts={};if(!save.firsts[0])save.firsts[0]=Date.now();
   save.prestige=save.prestige||0;save.totalEarned=save.totalEarned||0;save.bestCombo=save.bestCombo||0;
@@ -958,7 +947,7 @@ function mk(name,x,y){
   const t0=T[name];const o={n:name,t:t0,x,y,vx:0,vy:0,a:rnd(0,TAU),va:0,r:t0.r,held:false,wreck:false,off:false,crush:-1,fling:0,cd:0,att:false,seed:Math.random()*100,dead:false,armor:t0.boss?6:t0.en==='tank'||t0.en==='chase'?4:t0.armored?3:0,soft:false,ttl:t0.vault?80:t0.drone?50:t0.boss?90:-1,wx:0,wy:0,wt:0};
   objs.push(o);return o;
 }
-function pickType(){const p=ZONES[save.zone].pool;let tot=0;for(const e of p)tot+=e[1];let r=Math.random()*tot;for(const e of p){r-=e[1];if(r<=0)return e[0];}return p[0][0];}
+function pickType(){if(Math.random()<.035)return 'chest';if(Math.random()<.03)return 'magorb';const p=ZONES[save.zone].pool;let tot=0;for(const e of p)tot+=e[1];let r=Math.random()*tot;for(const e of p){r-=e[1];if(r<=0)return e[0];}return p[0][0];}
 function randPos(minD){
   for(let i=0;i<40;i++){
     const x=rnd(90,world.w-90),y=rnd(90,ZONES[save.zone].th==='coast'?world.h-210:world.h-90);
@@ -970,7 +959,7 @@ function randPos(minD){
 }
 const targetCount=()=>isTouch?(save.zone===0?16:Math.min(22,12+save.zone*2)):(save.zone===0?48:Math.min(56,26+save.zone*4));
 function resetZone(){
-  bindUp();
+  bindUp();SESS=Math.random()*360;
   objs=[];parts=[];texts=[];skids=[];meteors=[];bombs=[];shells=[];magTrail=[];waveT=22;slowT=0;heat=0;combo=0;cashTruckRef=null;specialT=22;
   truck={x:820,y:850,vx:0,vy:0,a:0,r:TR,truck:true,held:false,fling:0,cd:0,wreck:false,crush:-1};
   mag={x:truck.x+80,y:truck.y,vx:0,vy:0};
@@ -993,7 +982,7 @@ function bills(x,y,n){for(let i=0;i<n&&parts.length<PCAP;i++){const a=rnd(0,TAU)
 function smoke(x,y){if(!LITE&&parts.length<PCAP)parts.push({k:3,x,y,vx:rnd(-12,12),vy:rnd(-30,-8),t:0,life:rnd(.6,1.1),s:rnd(5,9)});}
 const UI_PR={warn:6,lvl:5,cop:4,air:4,combo:3,info:2},UI_DUR={warn:2.4,lvl:1.6,cop:1,air:1,combo:1,info:2.8};
 const bidi=s=>'\u2066'+s+'\u2069';
-function fnt(px){return save.lang==='ar'?'bold '+Math.round(px*1.15)+'px "Segoe UI",Tahoma,Arial,sans-serif':px+'px Impact,"Arial Black",sans-serif';}
+function fnt(px){return false?'bold '+Math.round(px*1.15)+'px "Segoe UI",Tahoma,Arial,sans-serif':px+'px Impact,"Arial Black",sans-serif';}
 function shards(x,y,n,col){for(let i=0;i<n&&parts.length<PCAP;i++){const a=rnd(0,TAU),s=rnd(120,420);parts.push({k:6,x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:0,life:rnd(.5,.95),c:Math.random()<.35?'#c9d0d6':col,a:rnd(0,TAU),va:rnd(-14,14),s:rnd(4,9)});}}
 function ring(x,y,R,col){if(parts.length<PCAP)parts.push({k:8,x,y,vx:0,vy:0,t:0,life:.38,s:R,c:col});}
 function gearBurst(n){const c=crusher,cy=c.y+c.h/2;for(const gx of [c.x+c.w*.32,c.x+c.w*.68]){spark(gx+rnd(-30,30),cy+rnd(-30,30),n,'#ffcf5a',380);debris(gx+rnd(-30,30),cy+rnd(-30,30),Math.ceil(n/3),Math.random()<.5?'#9aa1a8':'#c4562a');}}
@@ -1019,7 +1008,7 @@ function uiPush(kind,text,n){
 function banner(s){uiPush('info',s);}
 function showCombo(s,n,kind){uiPush(kind||'combo',s,n);}
 function uiShow(it){
-  const rtl=save.lang==='ar'?'rtl':'ltr';
+  const rtl=false?'rtl':'ltr';
   if(it.kind==='info'){
     const e=$('banner');e.dir=rtl;e.textContent=it.text;e.style.display='block';e.style.opacity=0;requestAnimationFrame(()=>{e.style.opacity=1;});
   }else{
@@ -1434,7 +1423,7 @@ function update(dt){
           if(o.n==='swat'){const mb=addCash(8000,o.x,o.y-50,true);showCombo(S().megaCop+' '+bidi('+$'+fmt(mb)),10,'air');shake=Math.max(shake,20);flash('80,120,255');impact(.6,.06);sfx('boom',.9);gearBurst(16);haptic([40,30,60]);}}
         if(o.t.gold){sfx('boom',.5);cashTruckRef=null;}
         else if(o.t.special){sfx('boom',.4);shake=Math.max(shake,8);}
-        stat.crushed++;save.tcrush=(save.tcrush||0)+1;haptic(o.big?[18,30,18]:12);ftOnce('first_crush');if(o.big)impact(.3,.04);o.dead=true;if(X){try{X.onCrush(o,g);}catch(err){}}
+        if(o.t.rare)rareFx(o,g);stat.crushed++;save.tcrush=(save.tcrush||0)+1;haptic(o.big?[18,30,18]:12);ftOnce('first_crush');if(o.big)impact(.3,.04);o.dead=true;if(X){try{X.onCrush(o,g);}catch(err){}}
       }
     }
   }
@@ -1786,6 +1775,7 @@ function baseCol(o){
   if(n==='barrel')return ['#e8322c','#2f6df0','#ffb400','#e8322c'][(o.seed|0)%4];
   if(n==='compact'||n==='sedan')return VIB[(o.seed*7|0)%VIB.length];
   if(n==='safe')return '#4f86d6';
+  if(n==='truck'||n==='racecar'||n==='plane')return VIB[(o.seed*7|0)%VIB.length];
   return o.t.c;
 }
 function shadowE(x,y,rx,ry,a){ctx.fillStyle='rgba(30,40,70,'+(a||.2)+')';ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.fill();}
@@ -1930,36 +1920,44 @@ function drawCityFloorUpgrade(){
   }
   ctx.restore();
 }
+function gearPath(x,y,r,n,rot){ctx.beginPath();for(let i=0;i<n*2;i++){const a=rot+i*Math.PI/n,rr=i%2?r*.78:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}ctx.closePath();}
 function drawCityCrusherUpgrade(){
-  if(save.zone===0)return;
-  const p=cityVisualProfile(),c=crusher,cx=c.x+c.w/2,cy=c.y+c.h/2;
-  ctx.save();ctx.globalCompositeOperation='lighter';
-  if(p.tier===1){
-    ctx.strokeStyle='rgba(255,211,75,.85)';ctx.lineWidth=8;ctx.strokeRect(c.x+5,c.y+5,c.w-10,c.h-10);
-    for(const x of [c.x+c.w*.32,c.x+c.w*.68]){const g=ctx.createRadialGradient(x,cy,8,x,cy,86);g.addColorStop(0,'rgba(255,220,100,.35)');g.addColorStop(1,'rgba(255,190,30,0)');ctx.fillStyle=g;ctx.fillRect(x-86,cy-86,172,172);}
-  }else if(p.tier===2){
-    ctx.strokeStyle='rgba(80,230,255,.9)';ctx.lineWidth=10;ctx.strokeRect(c.x+7,c.y+7,c.w-14,c.h-14);
-    ctx.fillStyle='rgba(60,220,255,.22)';ctx.fillRect(c.x+14,cy-9,c.w-28,18);
-    ctx.strokeStyle='rgba(210,250,255,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(c.x+15,cy);ctx.lineTo(c.x+c.w-15,cy);ctx.stroke();
-  }else if(p.tier===3){
-    ctx.strokeStyle='rgba(170,210,115,.75)';ctx.lineWidth=12;ctx.strokeRect(c.x+5,c.y+5,c.w-10,c.h-10);
-    ctx.fillStyle='rgba(115,145,75,.3)';for(let x=c.x+20;x<c.x+c.w-20;x+=42){ctx.fillRect(x,c.y+8,20,12);ctx.fillRect(x,c.y+c.h-20,20,12);}
+  const z=save.zone|0,c=crusher,cx=c.x+c.w/2,cy=c.y+c.h/2,st=z<2?0:z<5?1:z<12?2:z<26?3:4;
+  const hue=(time*45+SESS)%360;
+  ctx.save();
+  if(st<=1){
+    const gr=Math.min(c.h*.3,c.w*.2,st?52:40),gold=st===1;
+    const pts=[[c.x+gr+4,c.y+gr+4,1],[c.x+c.w-gr-4,c.y+gr+4,-1],[c.x+gr+4,c.y+c.h-gr-4,-1],[c.x+c.w-gr-4,c.y+c.h-gr-4,1]];
+    if(gold){ctx.globalCompositeOperation='lighter';for(const p of pts){const g=ctx.createRadialGradient(p[0],p[1],4,p[0],p[1],gr*2);g.addColorStop(0,'rgba(255,210,60,.45)');g.addColorStop(1,'rgba(255,190,30,0)');ctx.fillStyle=g;ctx.fillRect(p[0]-gr*2,p[1]-gr*2,gr*4,gr*4);}ctx.globalCompositeOperation='source-over';}
+    for(const p of pts){gearPath(p[0],p[1],gr,gold?14:10,time*1.6*p[2]);ctx.fillStyle=gold?'#ffcf3a':'#8a929c';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=gold?'#a86a00':'#3a4048';ctx.stroke();ctx.fillStyle=gold?'#fff3a8':'#c7cdd4';ctx.beginPath();ctx.arc(p[0],p[1],gr*.3,0,TAU);ctx.fill();ctx.fillStyle=gold?'#a86a00':'#3a4048';ctx.beginPath();ctx.arc(p[0],p[1],gr*.12,0,TAU);ctx.fill();}
+  }else if(st===2){
+    ctx.globalCompositeOperation='lighter';
+    for(let k=0;k<3;k++){const yy=c.y+c.h*(.22+.28*k)+Math.sin(time*3+k)*c.h*.06;ctx.strokeStyle='hsla('+((hue+k*40)%360)+',100%,60%,.9)';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(c.x+8,yy);ctx.lineTo(c.x+c.w-8,yy);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1.8;ctx.stroke();}
+    ctx.strokeStyle='rgba(255,70,70,.85)';ctx.lineWidth=8;ctx.strokeRect(c.x+5,c.y+5,c.w-10,c.h-10);
+    for(const p of [[c.x+8,c.y+8],[c.x+c.w-8,c.y+8],[c.x+8,c.y+c.h-8],[c.x+c.w-8,c.y+c.h-8]]){ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(p[0],p[1],6+2*Math.sin(time*9),0,TAU);ctx.fill();}
+  }else if(st===3){
+    ctx.globalCompositeOperation='lighter';
+    const r=Math.min(c.w,c.h)*.42+6*Math.sin(time*3);
+    for(let k=0;k<3;k++){ctx.strokeStyle='hsla('+((hue+k*70)%360)+',100%,62%,.85)';ctx.lineWidth=6-k;ctx.beginPath();ctx.ellipse(cx,cy,r*(1.5-k*.28),r*(.8-k*.12),time*(.6+k*.4)*(k%2?-1:1),0,TAU);ctx.stroke();}
+    const g=ctx.createRadialGradient(cx,cy,2,cx,cy,r*1.2);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(.4,'hsla('+hue+',100%,60%,.45)');g.addColorStop(1,'rgba(80,0,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*1.2,0,TAU);ctx.fill();
+    ctx.strokeStyle='hsla('+hue+',100%,70%,.9)';ctx.lineWidth=7;ctx.strokeRect(c.x+6,c.y+6,c.w-12,c.h-12);
   }else{
-    const r=74+10*Math.sin(time*3);
-    const grad=ctx.createRadialGradient(cx,cy,5,cx,cy,r*1.65);
-    grad.addColorStop(0,'rgba(5,5,18,.98)');grad.addColorStop(.42,'rgba(25,10,65,.92)');grad.addColorStop(.72,p.tier%2?'rgba(40,220,255,.38)':'rgba(255,65,205,.38)');grad.addColorStop(1,'rgba(60,220,255,0)');
-    ctx.fillStyle=grad;ctx.beginPath();ctx.arc(cx,cy,r*1.65,0,TAU);ctx.fill();
-    ctx.strokeStyle=p.accent;ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(cx,cy,r*1.45,r*.72,time*.7,0,TAU);ctx.stroke();
+    const r=Math.min(c.w,c.h)*.4+8*Math.sin(time*3);
+    const grad=ctx.createRadialGradient(cx,cy,3,cx,cy,r*1.9);
+    grad.addColorStop(0,'rgba(0,0,0,1)');grad.addColorStop(.42,'rgba(10,0,40,.95)');grad.addColorStop(.7,'hsla('+hue+',100%,55%,.45)');grad.addColorStop(1,'rgba(60,220,255,0)');
+    ctx.fillStyle=grad;ctx.beginPath();ctx.arc(cx,cy,r*1.9,0,TAU);ctx.fill();
+    ctx.globalCompositeOperation='lighter';
+    for(let k=0;k<3;k++){ctx.strokeStyle='hsla('+((hue+k*60)%360)+',100%,65%,.8)';ctx.lineWidth=5-k;ctx.beginPath();ctx.ellipse(cx,cy,r*(1.55-k*.2),r*(.62-k*.08),time*.8+k,0,TAU);ctx.stroke();}
     ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r*.9,-time*1.8,time*1.8);ctx.stroke();
-    ctx.strokeStyle=p.accent;ctx.lineWidth=7;ctx.strokeRect(c.x+6,c.y+6,c.w-12,c.h-12);
   }
   ctx.restore();
 }
 function drawGround(){
   const z=ZONES[save.zone];
   {const hw=W/2/cam.z,hh=H/2/cam.z;vx0=cam.x-hw-60;vx1=cam.x+hw+60;vy0=cam.y-hh-60;vy1=cam.y+hh+60;}
-  if(LITE){const a=Math.max(0,vx0),b=Math.max(0,vy0),c=Math.min(world.w,vx1),d=Math.min(world.h,vy1);ctx.fillStyle=z.bg;ctx.fillRect(a,b,c-a,d-b);return;}
+  if(LITE){const a=Math.max(0,vx0),b=Math.max(0,vy0),c=Math.min(world.w,vx1),d=Math.min(world.h,vy1);ctx.fillStyle=z.bg;ctx.fillRect(a,b,c-a,d-b);tintGround();return;}
   {const a=Math.max(0,vx0),b=Math.max(0,vy0),c=Math.min(world.w,vx1),d=Math.min(world.h,vy1);ctx.fillStyle=z.bg;ctx.fillRect(a,b,c-a,d-b);try{ctx.drawImage(groundPattern(),a*GS,b*GS,(c-a)*GS,(d-b)*GS,a,b,c-a,d-b);}catch(e){}}
+  tintGround();
   for(const d of decor){
     if(d.k==='b3'||d.k==='lm'||d.k==='prop'){if(d.x<vx0-320||d.x>vx1+320||d.y<vy0-320||d.y>vy1+320)continue;if(d.k==='b3')drawB3(d);else if(d.k==='lm')drawLM(d);else drawProp(d);continue;}
     if(d.k==='bld'||d.k==='grass'||d.k==='pit'||d.k==='crack'){
@@ -2214,6 +2212,8 @@ function trySprite(o,k,c){
   }
   const d=sc.width/SPR;ctx.drawImage(sc,-d/2,-d/2,d,d);return true;
 }
+function rareFx(o,g){const col=o.n==='chest'?'#ffd23f':'#35e0ff';spark(o.x,o.y,40,col,520);spark(o.x,o.y,18,'#ffffff',380);ring(o.x,o.y,200,col);ring(o.x,o.y,130,'#fff');shake=Math.max(shake,16);try{flash(o.n==='chest'?'255,210,60':'60,230,255');}catch(e){}haptic([30,20,60,20,90]);sfx('combo',6);showCombo(S().rare+' '+bidi('+$'+fmt(g)),6,'air');}
+function tintGround(){const z=save.zone|0,a=Math.max(0,vx0),b=Math.max(0,vy0),c=Math.min(world.w,vx1),d=Math.min(world.h,vy1);ctx.save();ctx.globalAlpha=.18;ctx.fillStyle='hsl('+((SESS+z*53)%360)+',70%,52%)';ctx.fillRect(a,b,c-a,d-b);ctx.restore();}
 function drawObj(o){
   if(LITE){drawObjLite(o);return;}
   const r=o.r,k=o.t.k,bc=baseCol(o),c=o.wreck?shade(bc,.34):bc,air=flying(o);
@@ -2223,11 +2223,15 @@ function drawObj(o){
   ctx.rotate(o.a);ctx.scale(s,s);
   if(o.t.gold){ctx.strokeStyle='#ffd23f';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,r+7+Math.sin(time*6)*2,0,TAU);ctx.stroke();}
   if(o.t.vault){const gl=ctx.createRadialGradient(0,0,r*.5,0,0,r*3);gl.addColorStop(0,'rgba(255,215,80,.6)');gl.addColorStop(1,'rgba(255,215,80,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(0,0,r*3+Math.sin(time*5)*4,0,TAU);ctx.fill();}
+  if(o.t.rare){const gl=ctx.createRadialGradient(0,0,r*.4,0,0,r*3.2);gl.addColorStop(0,o.n==='chest'?'rgba(255,220,90,.75)':'rgba(80,240,255,.75)');gl.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(0,0,r*3.2+Math.sin(time*6)*3,0,TAU);ctx.fill();ctx.fillStyle='#fff';for(let q=0;q<3;q++){const aa=time*2+q*2.1,rr2=r*(1.6+.3*Math.sin(time*5+q));ctx.fillRect(Math.cos(aa)*rr2-1.5,Math.sin(aa)*rr2-1.5,3,3);}}
   if(o.t.armored&&!o.soft){ctx.strokeStyle='rgba(159,208,255,'+(.65+.3*Math.sin(time*6))+')';ctx.lineWidth=4;for(let i=0;i<o.armor;i++){ctx.beginPath();ctx.arc(0,0,r+8,i*TAU/3+.25,(i+1)*TAU/3-.25);ctx.stroke();}}
   if(o.t.en&&!o.soft&&!o.held){ctx.strokeStyle='rgba(255,75,62,'+(.5+.4*Math.sin(time*8))+')';ctx.lineWidth=3;ctx.setLineDash([8,6]);ctx.beginPath();ctx.arc(0,0,r+14,0,TAU);ctx.stroke();ctx.setLineDash([]);}
   if(o.t.drone&&!o.t.en&&!o.held){ctx.strokeStyle='rgba(111,227,255,'+(.4+.3*Math.sin(time*7))+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,r+10,0,TAU);ctx.stroke();}
   if(o.held){ctx.strokeStyle='rgba(140,230,255,.55)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,r+4,0,TAU);ctx.stroke();}
   if(!trySprite(o,k,c))switch(k){
+    case 'ufo':{ctx.fillStyle='#2a3140';ctx.beginPath();ctx.ellipse(0,0,r*1.15,r*.5,0,0,TAU);ctx.fill();const dg=ctx.createRadialGradient(0,-r*.1,2,0,-r*.1,r*.6);dg.addColorStop(0,'#eaffff');dg.addColorStop(1,c);ctx.fillStyle=dg;ctx.beginPath();ctx.arc(0,-r*.1,r*.55,Math.PI,TAU);ctx.fill();ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(0,0,r*1.15,r*.28,0,0,TAU);ctx.fill();for(let q=0;q<6;q++){ctx.fillStyle=q%2?'#fff36b':'#ff6bd6';ctx.beginPath();ctx.arc(Math.cos(q*1.05+time*3)*r*.8,Math.sin(q*1.05+time*3)*r*.2,2.4,0,TAU);ctx.fill();}break;}
+    case 'chest':{ctx.fillStyle='#7a4a12';rr(-r*.95,-r*.65,r*1.9,r*1.3,4);ctx.fill();ctx.fillStyle='#ffd23f';rr(-r*.95,-r*.65,r*1.9,r*.55,4);ctx.fill();ctx.fillStyle='#fff3a8';ctx.fillRect(-r*.95,-r*.12,r*1.9,3);ctx.fillStyle='#b87c00';ctx.fillRect(-3,-r*.2,6,r*.55);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(r*.4,-r*.45,2.4,0,TAU);ctx.fill();break;}
+    case 'magorb':{const og=ctx.createRadialGradient(-r*.3,-r*.3,1,0,0,r);og.addColorStop(0,'#fff');og.addColorStop(.5,c);og.addColorStop(1,'#0a5a78');ctx.fillStyle=og;ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fill();ctx.strokeStyle='#ff3b6b';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,r*.62,.3,Math.PI-.3);ctx.stroke();ctx.strokeStyle='#4f7bff';ctx.beginPath();ctx.arc(0,0,r*.62,Math.PI+.3,TAU-.3);ctx.stroke();break;}
     case 'car':carBody(o,c,r,r*.56,o.n);break;
     case 'cop':carBody(o,o.wreck?'#12151a':'#232a33',r,r*.56,'cop');break;
     case 'van':vanBody(o,c,r);break;
@@ -2580,7 +2584,7 @@ function updateMission(){
   const e=$('mission');
   if(i<0){questTick(e);return;}
   if(e.style.display==='none')e.style.display='';
-  const m=MIS[i],ar=save.lang==='ar';let txt=S()[m.k],pr=m.prog();
+  const m=MIS[i],ar=false;let txt=S()[m.k],pr=m.prog();
   if(m.k==='m2')txt+=' ($30)';
   if(m.k==='m5'){const z=ZONES[save.zones.indexOf(false)];txt+=' '+z.n[save.lang]+' ('+'$'+fmt(z.cost)+' · '+S().lv+' '+z.lvl+')';pr='$'+fmt(Math.min(save.cash,z.cost))+'/$'+fmt(z.cost);}
   const full=txt+(pr?'  '+pr:'');
@@ -2656,7 +2660,7 @@ addEventListener('pagehide',()=>Analytics.track('session_end',{t:Math.round(time
 try{if(window.self!==window.top)$('fsBtn').style.display='none';}catch(e){$('fsBtn').style.display='none';}
 
 /* ================= SHOP ================= */
-function wkTxt(){const n=new Date(),d=new Date(n);d.setHours(0,0,0,0);d.setDate(d.getDate()+((8-d.getDay())%7||7));const ms=d-n,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);const T={en:'Next weekly update in',ar:'التحديث الأسبوعي القادم بعد',es:'Próxima actualización semanal en',pt:'Próxima atualização semanal em',fr:'Prochaine mise à jour hebdo dans'};return '⏳ '+(T[save.lang]||T.en)+' '+dd+'d '+hh+'h '+mm+'m';}
+function wkTxt(){const n=new Date(),d=new Date(n);d.setHours(0,0,0,0);d.setDate(d.getDate()+((8-d.getDay())%7||7));const ms=d-n,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);const T={en:'Next weekly update in',es:'Próxima actualización semanal en',pt:'Próxima atualização semanal em',fr:'Prochaine mise à jour hebdo dans'};return '⏳ '+(T[save.lang]||T.en)+' '+dd+'d '+hh+'h '+mm+'m';}
 function renderShop(){
   const s=S();
   $('shopTitle').textContent=s.shop;$('resume').textContent=s.resume;$('zoneHead').textContent=s.zones+'  '+wkTxt();
@@ -2766,7 +2770,7 @@ function mineHTML(s,ar){
   return h+'<small class="bnote">'+s.boardNote+'</small>';
 }
 function renderBoard(){
-  const s=S(),ar=save.lang==='ar';$('board').dir=ar?'rtl':'ltr';
+  const s=S(),ar=false;$('board').dir=ar?'rtl':'ltr';
   const inp=$('lbName'),val=inp?inp.value:null,foc=!!inp&&document.activeElement===inp;
   $('boardTitle').textContent='🏆 '+((boardTab==='top')?s.lbTitle:s.boardT);$('boardClose').textContent=s.resume;
   let h=true?'<div class="btabs"><button class="tab'+(boardTab==='top'?' on':'')+'" data-bt="top">'+s.lbTop+'</button><button class="tab'+(boardTab==='me'?' on':'')+'" data-bt="me">'+s.lbMine+'</button></div>':'';
@@ -2858,36 +2862,65 @@ en:{hub:'HUB',garage:'GARAGE',weapons:'WEAPONS',quests:'DAILY',wheel:'WHEEL',clo
  stats:'Speed / Magnet / Cash',
  ab_pull:'Mega Pull: sucks cars to the magnet',ab_quake:'Quake: shockwave wrecks nearby cars',ab_salvo:'Rocket Salvo: 8 homing rockets',ab_hose:'Fire Hose: freeze & knock back',ab_gravity:'Gravity Well: everything flies to the crusher',ab_siren:'Siren: wrecks all police',ab_turbo:'Turbo: huge speed boost',ab_compact:'Compactor: instantly crush nearby wrecks',ab_flame:'Flame Ring: burns cars around you',ab_freeze:'Deep Freeze: freeze enemies',ab_rain:'Cash Rain: x2 cash for 10s',ab_dash:'Rush: unstoppable charge',ab_bolt:'Thunder: 7 lightning strikes',ab_shield:'Shield: immune to blasts',
  pz:['Cash','Big Cash','2 Parts','Nitro+Surge','x2 Cash 2min','JACKPOT','Cash','5 Parts']},
-ar:{hub:'المركز',garage:'الكراج',weapons:'الأسلحة',quests:'المهام',wheel:'العجلة',close:'رجوع للّعب',sel:'اختيار',on:'مُجهّزة',buy:'شراء',parts:'قطع',need:'يحتاج',lvl:'مستوى',max:'أقصى',
- saw:'منشار أمامي',sawD:'يمزق السيارات عند الاصطدام بسرعة',missile:'صواريخ تلقائية',missileD:'صواريخ موجهة تدمر الشرطة والأعداء',laser:'مدفع ليزر',laserD:'يحرق الشرطة والزعماء والمنافسين',ball:'كرة التحطيم',ballD:'كرة حديد على سلسلة تحطم كل شيء',dbl:'مغناطيس مزدوج',dblD:'يحمل خردة أكتر ونطاق أوسع',
- ab:'قدرة',claim:'استلام',claimed:'تم',spin:'لف',free:'لفة مجانية جاهزة!',spins:'لفات',next:'اللفة المجانية الجاية بكرة',
- boss:'زعيم',bossIn:'الزعيم بعد',bossWarn:'الزعيم قادم!',bossDown:'تم هزيمة الزعيم!',rival:'منافس',rv_speed:'السريع',rv_dozer:'الجرافة',rv_thief:'لص المغناطيس',rvNew:'منافس! {n} بيسرق خردتك!',steal:'سرقت',boom:'بووم!',barrelC:'كومبو البراميل',prop:'دمّرت',
- q_crush:'اسحق {n} سيارة',q_props:'دمّر {n} عنصر في الشارع',q_cop:'دمّر {n} سيارة شرطة',q_rival:'اسحق {n} شاحنة منافسة',q_boss:'اهزم {n} زعيم',q_combo:'حقق كومبو x{n}',
- stats:'سرعة / مغناطيس / كاش',
- ab_pull:'سحب هائل: يسحب السيارات للمغناطيس',ab_quake:'زلزال: موجة تدمر السيارات القريبة',ab_salvo:'وابل صواريخ: 8 صواريخ موجهة',ab_hose:'خرطوم: تجميد ودفع للخلف',ab_gravity:'الجاذبية: كل شيء يطير للكسّارة',ab_siren:'سارينة: تدمر كل الشرطة',ab_turbo:'توربو: دفعة سرعة ضخمة',ab_compact:'الضاغط: يسحق الحطام القريب فوراً',ab_flame:'حلقة النار: تحرق السيارات حولك',ab_freeze:'تجميد عميق: يجمد الأعداء',ab_rain:'مطر الكاش: x2 كاش 10 ثواني',ab_dash:'اندفاع: هجوم لا يُوقف',ab_bolt:'رعد: 7 صواعق',ab_shield:'درع: مناعة من الانفجارات',
- pz:['كاش','كاش كبير','2 قطع','نيترو+دفعة','x2 كاش دقيقتين','الجائزة الكبرى','كاش','5 قطع']}};
+};
+XL.de=Object.assign({},XL.en,{hub:'ZENTRALE',garage:'GARAGE',weapons:'WAFFEN',quests:'TÄGLICH',wheel:'GLÜCKSRAD',close:'Zurück an die Arbeit',sel:'WÄHLEN',on:'AUSGERÜSTET',buy:'KAUFEN',parts:'Teile',need:'Benötigt',lvl:'Lv',max:'MAX',
+ saw:'Frontsäge',sawD:'Zerfetzt Autos bei schneller Fahrt',missile:'Auto-Raketen',missileD:'Lenkraketen sprengen Polizei & Feinde',laser:'Laserkanone',laserD:'Verbrennt Polizei, Bosse und Rivalen',ball:'Abrissbirne',ballD:'Eisenkugel an der Kette zerschmettert alles',dbl:'Doppelmagnet',dblD:'Hält mehr Schrott, breiterer Sog',
+ ab:'FÄHIGKEIT',claim:'ABHOLEN',claimed:'ERLEDIGT',spin:'DREHEN',free:'Gratisdrehung bereit!',spins:'Drehungen',next:'Nächste Gratisdrehung morgen',
+ boss:'BOSS',bossIn:'Boss in',bossWarn:'BOSS KOMMT!',bossDown:'BOSS BESIEGT!',rival:'RIVALE',rv_speed:'RASER',rv_dozer:'PLANIERRAUPE',rv_thief:'MAGNETDIEB',rvNew:'RIVALE! {n} klaut deinen Schrott!',steal:'GEKLAUT',boom:'BUMM!',barrelC:'FASS-KOMBO',prop:'Zerstört',
+ q_crush:'Zerquetsche {n} Autos',q_props:'Zerstöre {n} Straßenobjekte',q_cop:'Zerlege {n} Polizeiautos',q_rival:'Zerschmettere {n} Rivalen-Laster',q_boss:'Besiege {n} Boss',q_combo:'Erreiche Kombo x{n}',
+ stats:'Tempo / Magnet / Geld',
+ ab_pull:'Mega-Sog: saugt Autos zum Magneten',ab_quake:'Beben: Schockwelle zerlegt Autos in der Nähe',ab_salvo:'Raketensalve: 8 Lenkraketen',ab_hose:'Feuerwehrschlauch: einfrieren & zurückstoßen',ab_gravity:'Gravitationsfeld: alles fliegt zum Brecher',ab_siren:'Sirene: zerlegt alle Polizisten',ab_turbo:'Turbo: riesiger Geschwindigkeitsschub',ab_compact:'Kompaktor: zerquetscht Wracks sofort',ab_flame:'Flammenring: verbrennt Autos um dich',ab_freeze:'Tiefkühlung: Feinde einfrieren',ab_rain:'Geldregen: x2 Geld für 10 s',ab_dash:'Ansturm: unaufhaltsamer Sturmlauf',ab_bolt:'Donner: 7 Blitzeinschläge',ab_shield:'Schild: immun gegen Explosionen',
+ pz:['Geld','Viel Geld','2 Teile','Nitro+Ladung','x2 Geld 2 Min','JACKPOT','Geld','5 Teile'],
+ team:'TEAM',tHelp:'Helfer-Traktoren',tHelpD:'Auto-Traktoren & Drohnen sammeln Schrott und werfen ihn für dich in den Brecher',tSpd:'Helfertempo',tSpdD:'Schnellere Helfer-Traktoren',tPull:'Helferkraft',tPullD:'Helfer schleppen größere Fahrzeuge',puCharge:'ÜBERLADENER MAGNET! x2 für 10 s',puMelt:'SOFORT-SCHMELZE!',puOpen:'GOLDTRESOR GEÖFFNET!',drop:'LADUNG VERLOREN!'});
+XL.es=Object.assign({},XL.en,{hub:'CENTRO',garage:'GARAJE',weapons:'ARMAS',quests:'DIARIAS',wheel:'RULETA',close:'Volver al trabajo',sel:'ELEGIR',on:'EQUIPADO',buy:'COMPRAR',parts:'Piezas',need:'Requiere',lvl:'Nv',max:'MÁX',
+ saw:'Sierra frontal',sawD:'Destroza coches al chocar a gran velocidad',missile:'Misiles automáticos',missileD:'Cohetes teledirigidos destruyen policías y enemigos',laser:'Cañón láser',laserD:'Quema policías, jefes y rivales',ball:'Bola de demolición',ballD:'Una bola de hierro con cadena lo aplasta todo',dbl:'Imán doble',dblD:'Aguanta más chatarra, atracción más amplia',
+ ab:'HABILIDAD',claim:'RECLAMAR',claimed:'LISTO',spin:'GIRAR',free:'¡Giro gratis listo!',spins:'Giros',next:'Próximo giro gratis mañana',
+ boss:'JEFE',bossIn:'Jefe en',bossWarn:'¡VIENE UN JEFE!',bossDown:'¡JEFE DERROTADO!',rival:'RIVAL',rv_speed:'VELOCISTA',rv_dozer:'TOPADORA',rv_thief:'LADRÓN DE IMANES',rvNew:'¡RIVAL! ¡{n} te roba la chatarra!',steal:'ROBÓ',boom:'¡BUM!',barrelC:'COMBO DE BARRILES',prop:'Destruido',
+ q_crush:'Tritura {n} coches',q_props:'Destruye {n} objetos de la calle',q_cop:'Destroza {n} coches de policía',q_rival:'Aplasta {n} camión rival',q_boss:'Derrota {n} jefe',q_combo:'Logra un combo x{n}',
+ stats:'Velocidad / Imán / Dinero',
+ ab_pull:'Mega atracción: succiona coches hacia el imán',ab_quake:'Terremoto: la onda destroza coches cercanos',ab_salvo:'Salva de cohetes: 8 cohetes teledirigidos',ab_hose:'Manguera: congela y empuja',ab_gravity:'Pozo gravitatorio: todo vuela al triturador',ab_siren:'Sirena: destroza a toda la policía',ab_turbo:'Turbo: enorme impulso de velocidad',ab_compact:'Compactador: tritura al instante los restos cercanos',ab_flame:'Anillo de fuego: quema coches a tu alrededor',ab_freeze:'Congelación: congela enemigos',ab_rain:'Lluvia de dinero: x2 dinero 10 s',ab_dash:'Embestida: carga imparable',ab_bolt:'Trueno: 7 rayos',ab_shield:'Escudo: inmune a explosiones',
+ pz:['Dinero','Mucho dinero','2 Piezas','Nitro+Carga','x2 dinero 2 min','PREMIO GORDO','Dinero','5 Piezas'],
+ team:'EQUIPO',tHelp:'Tractores ayudantes',tHelpD:'Tractores y drones automáticos recogen chatarra y la sueltan en el triturador por ti',tSpd:'Velocidad de ayudantes',tSpdD:'Tractores ayudantes más rápidos',tPull:'Fuerza de ayudantes',tPullD:'Los ayudantes remolcan vehículos más grandes',puCharge:'¡IMÁN SOBRECARGADO! x2 durante 10 s',puMelt:'¡FUSIÓN INSTANTÁNEA!',puOpen:'¡CAJA FUERTE DORADA ABIERTA!',drop:'¡CARGA PERDIDA!'});
+XL.pt=Object.assign({},XL.en,{hub:'CENTRAL',garage:'GARAGEM',weapons:'ARMAS',quests:'DIÁRIAS',wheel:'ROLETA',close:'Voltar ao trabalho',sel:'ESCOLHER',on:'EQUIPADO',buy:'COMPRAR',parts:'Peças',need:'Requer',lvl:'Nv',max:'MÁX',
+ saw:'Serra frontal',sawD:'Destroça carros ao bater em alta velocidade',missile:'Mísseis automáticos',missileD:'Foguetes teleguiados destroem policiais e inimigos',laser:'Canhão laser',laserD:'Queima policiais, chefes e rivais',ball:'Bola de demolição',ballD:'Uma bola de ferro na corrente esmaga tudo',dbl:'Ímã duplo',dblD:'Segura mais sucata, atração mais ampla',
+ ab:'HABILIDADE',claim:'RESGATAR',claimed:'FEITO',spin:'GIRAR',free:'Giro grátis pronto!',spins:'Giros',next:'Próximo giro grátis amanhã',
+ boss:'CHEFE',bossIn:'Chefe em',bossWarn:'CHEFE CHEGANDO!',bossDown:'CHEFE DERROTADO!',rival:'RIVAL',rv_speed:'VELOCISTA',rv_dozer:'TRATOR',rv_thief:'LADRÃO DE ÍMÃ',rvNew:'RIVAL! {n} está roubando sua sucata!',steal:'ROUBOU',boom:'BUM!',barrelC:'COMBO DE BARRIS',prop:'Destruído',
+ q_crush:'Esmague {n} carros',q_props:'Destrua {n} objetos de rua',q_cop:'Destrua {n} viaturas',q_rival:'Esmague {n} caminhão rival',q_boss:'Derrote {n} chefe',q_combo:'Alcance combo x{n}',
+ stats:'Velocidade / Ímã / Dinheiro',
+ ab_pull:'Mega atração: suga carros para o ímã',ab_quake:'Terremoto: onda destrói carros próximos',ab_salvo:'Salva de foguetes: 8 foguetes teleguiados',ab_hose:'Mangueira: congela e empurra',ab_gravity:'Poço gravitacional: tudo voa para o esmagador',ab_siren:'Sirene: destrói todos os policiais',ab_turbo:'Turbo: grande impulso de velocidade',ab_compact:'Compactador: esmaga destroços próximos na hora',ab_flame:'Anel de fogo: queima carros ao redor',ab_freeze:'Congelamento: congela inimigos',ab_rain:'Chuva de dinheiro: x2 por 10 s',ab_dash:'Investida: ataque imparável',ab_bolt:'Trovão: 7 raios',ab_shield:'Escudo: imune a explosões',
+ pz:['Dinheiro','Muito dinheiro','2 Peças','Nitro+Carga','x2 dinheiro 2 min','JACKPOT','Dinheiro','5 Peças'],
+ team:'EQUIPE',tHelp:'Tratores ajudantes',tHelpD:'Tratores e drones automáticos coletam sucata e jogam no esmagador para você',tSpd:'Velocidade dos ajudantes',tSpdD:'Tratores ajudantes mais rápidos',tPull:'Força dos ajudantes',tPullD:'Ajudantes rebocam veículos maiores',puCharge:'ÍMÃ SOBRECARREGADO! x2 por 10 s',puMelt:'FUSÃO INSTANTÂNEA!',puOpen:'COFRE DOURADO ABERTO!',drop:'CARGA PERDIDA!'});
+XL.fr=Object.assign({},XL.en,{hub:'QG',garage:'GARAGE',weapons:'ARMES',quests:'QUOTIDIEN',wheel:'ROUE',close:'Retour au travail',sel:'CHOISIR',on:'ÉQUIPÉ',buy:'ACHETER',parts:'Pièces',need:'Requiert',lvl:'Niv',max:'MAX',
+ saw:'Scie frontale',sawD:'Déchiquette les voitures à grande vitesse',missile:'Missiles automatiques',missileD:'Roquettes guidées détruisent police et ennemis',laser:'Canon laser',laserD:'Brûle policiers, boss et rivaux',ball:'Boulet de démolition',ballD:'Une boule de fer au bout d\'une chaîne écrase tout',dbl:'Double aimant',dblD:'Retient plus de ferraille, attraction plus large',
+ ab:'CAPACITÉ',claim:'RÉCUPÉRER',claimed:'FAIT',spin:'TOURNER',free:'Tour gratuit prêt !',spins:'Tours',next:'Prochain tour gratuit demain',
+ boss:'BOSS',bossIn:'Boss dans',bossWarn:'BOSS EN APPROCHE !',bossDown:'BOSS VAINCU !',rival:'RIVAL',rv_speed:'SPEEDSTER',rv_dozer:'BULLDOZER',rv_thief:'VOLEUR D\'AIMANT',rvNew:'RIVAL ! {n} vole votre ferraille !',steal:'VOLÉ',boom:'BOUM !',barrelC:'COMBO DE FÛTS',prop:'Détruit',
+ q_crush:'Écrasez {n} voitures',q_props:'Détruisez {n} objets de rue',q_cop:'Détruisez {n} voitures de police',q_rival:'Écrasez {n} camion rival',q_boss:'Battez {n} boss',q_combo:'Atteignez un combo x{n}',
+ stats:'Vitesse / Aimant / Argent',
+ ab_pull:'Méga attraction : aspire les voitures vers l\'aimant',ab_quake:'Séisme : l\'onde détruit les voitures proches',ab_salvo:'Salve de roquettes : 8 roquettes guidées',ab_hose:'Lance à incendie : gèle et repousse',ab_gravity:'Puits de gravité : tout vole vers le broyeur',ab_siren:'Sirène : détruit toute la police',ab_turbo:'Turbo : énorme boost de vitesse',ab_compact:'Compacteur : écrase instantanément les épaves proches',ab_flame:'Anneau de feu : brûle les voitures autour de vous',ab_freeze:'Congélation : gèle les ennemis',ab_rain:'Pluie d\'argent : x2 pendant 10 s',ab_dash:'Ruée : charge irrésistible',ab_bolt:'Tonnerre : 7 éclairs',ab_shield:'Bouclier : immunisé contre les explosions',
+ pz:['Argent','Beaucoup d\'argent','2 Pièces','Nitro+Charge','x2 argent 2 min','JACKPOT','Argent','5 Pièces'],
+ team:'ÉQUIPE',tHelp:'Tracteurs assistants',tHelpD:'Des tracteurs et drones automatiques ramassent la ferraille et la lâchent dans le broyeur pour vous',tSpd:'Vitesse des assistants',tSpdD:'Tracteurs assistants plus rapides',tPull:'Force des assistants',tPullD:'Les assistants remorquent de plus gros véhicules',puCharge:'AIMANT SURCHARGÉ ! x2 pendant 10 s',puMelt:'FUSION INSTANTANÉE !',puOpen:'COFFRE-FORT DORÉ OUVERT !',drop:'CHARGE PERDUE !'});
 const xt=k=>{const t=XL[save.lang]||XL.en;return t[k]!==undefined?t[k]:XL.en[k]!==undefined?XL.en[k]:k;};
-const xar=()=>save.lang==='ar';
+const xar=()=>false;
 const VEH=[
- {id:'crane',i:'🚚',n:['Classic Crane','الرافعة الكلاسيكية'],cab:['#fff3a8','#ffc400','#b87c00','#6b4a00','#a87400'],cost:0,pt:0,st:{},ab:'pull',kit:''},
- {id:'monster',i:'🛻',n:['Monster Truck','شاحنة الوحش'],cab:['#ffb3a8','#ff4b3e','#9c1d14','#5a0f0a','#8a1a12'],cost:6e3,pt:0,st:{spd:1.05,cash:1.05},ab:'quake',kit:'monster'},
- {id:'tank',i:'🪖',n:['Battle Tank','دبابة المعركة'],cab:['#c9d8a0','#7d9150','#475a2a','#26331a','#3a4b22'],cost:2e4,pt:0,st:{mag:1.05,cash:1.1},ab:'salvo',kit:'tank'},
- {id:'fire',i:'🚒',n:['Fire Truck','شاحنة إطفاء'],cab:['#ff9a9a','#e8262a','#8a0f14','#4d070a','#7a0c10'],cost:5e4,pt:0,st:{spd:1.08},ab:'hose',kit:'fire'},
- {id:'dozer',i:'🚜',n:['Bulldozer','جرافة'],cab:['#ffe58a','#f2b100','#8f6a00','#4d3900','#7a5a00'],cost:1.2e5,pt:0,st:{cash:1.15},ab:'dash',kit:'dozer'},
- {id:'garbage',i:'🗑️',n:['Garbage Hauler','شاحنة القمامة'],cab:['#bfe6c8','#3fae6a','#1f6b3b','#0f3d21','#18552e'],cost:2.5e5,pt:0,st:{cash:1.2},ab:'compact',kit:'dozer'},
- {id:'racer',i:'🏎️',n:['Neon Racer','سباق النيون'],cab:['#ffb0f0','#ff2bd6','#8a0f78','#4a0840','#701064'],cost:5e5,pt:0,st:{spd:1.22},ab:'turbo',kit:'spikes'},
- {id:'buggy',i:'🚙',n:['Desert Buggy','سيارة الصحراء'],cab:['#ffe0a8','#f29c3d','#a35a12','#5c3208','#86480d'],cost:9e5,pt:0,st:{spd:1.15,mag:1.05},ab:'dash',kit:'monster'},
- {id:'ice',i:'🧊',n:['Ice Breaker','كاسحة الجليد'],cab:['#e3f6ff','#7fd3ff','#2a86b8','#124a68','#1f6e96'],cost:1.8e6,pt:0,st:{mag:1.1},ab:'freeze',kit:'dozer'},
- {id:'police',i:'🚔',n:['Interceptor','المعترض'],cab:['#b8c8ff','#2f5bd6','#14307a','#0a1a47','#1d3fa0'],cost:3.5e6,pt:0,st:{spd:1.1,cash:1.1},ab:'siren',kit:'spikes'},
- {id:'ufo',i:'🛸',n:['Space Ship','المركبة الفضائية'],cab:['#e5d4ff','#a06bff','#5326b8','#2a1260','#431a94'],cost:8e6,pt:1,st:{mag:1.2,spd:1.1},ab:'gravity',kit:'ufo'},
- {id:'gold',i:'🏆',n:['Golden Hauler','الشاحنة الذهبية'],cab:['#fffbd0','#ffe14d','#c99a00','#7a5a00','#a87c00'],cost:1.6e7,pt:1,st:{cash:1.4},ab:'rain',kit:'ufo'},
- {id:'lava',i:'🌋',n:['Lava Rig','منصة الحمم'],cab:['#ffd0a0','#ff6a1a','#a32b00','#5c1500','#852000'],cost:3e7,pt:2,st:{spd:1.12,cash:1.2},ab:'flame',kit:'spikes'},
- {id:'thunder',i:'⚡',n:['Thunder Truck','شاحنة الرعد'],cab:['#fffbb0','#ffe600','#8a7d00','#4a4300','#756a00'],cost:6e7,pt:2,st:{mag:1.15,spd:1.1},ab:'bolt',kit:'ufo'},
- {id:'ghost',i:'👻',n:['Ghost Rig','شاحنة الشبح'],cab:['#f4f4ff','#b8bdd6','#6b7090','#343755','#555a78'],cost:1.2e8,pt:3,st:{spd:1.2,mag:1.1},ab:'shield',kit:'ufo'},
- {id:'mecha',i:'🤖',n:['Mecha Walker','الروبوت العملاق'],cab:['#d4f0ff','#4fb3e8','#1d6a96','#0c3a52','#165578'],cost:2.5e8,pt:4,st:{mag:1.2,cash:1.3},ab:'quake',kit:'monster'},
- {id:'cyber',i:'🦾',n:['Cyber Titan','العملاق السيبراني'],cab:['#aefcff','#19d1e0','#0a7a85','#053f46','#0a5d66'],cost:5e8,pt:6,st:{spd:1.2,mag:1.25,cash:1.4},ab:'salvo',kit:'tank'},
- {id:'dragon',i:'🐉',n:['Dragon Rig','شاحنة التنين'],cab:['#d8ffb0','#5fd13a','#2a7a14','#134008','#1f5c0f'],cost:1e9,pt:8,st:{spd:1.25,mag:1.3,cash:1.5},ab:'flame',kit:'spikes'},
- {id:'omega',i:'💎',n:['Omega Prime','أوميغا برايم'],cab:['#ffffff','#ff7ad9','#7a2bd6','#2b0f66','#5b1fb0'],cost:3e9,pt:12,st:{spd:1.3,mag:1.35,cash:1.8,hold:1},ab:'gravity',kit:'ufo'}];
+ {id:'crane',i:'🚚',n:['Classic Crane','Klassischer Kran'],cab:['#fff3a8','#ffc400','#b87c00','#6b4a00','#a87400'],cost:0,pt:0,st:{},ab:'pull',kit:''},
+ {id:'monster',i:'🛻',n:['Monster Truck','Monstertruck'],cab:['#ffb3a8','#ff4b3e','#9c1d14','#5a0f0a','#8a1a12'],cost:6e3,pt:0,st:{spd:1.05,cash:1.05},ab:'quake',kit:'monster'},
+ {id:'tank',i:'🪖',n:['Battle Tank','Kampfpanzer'],cab:['#c9d8a0','#7d9150','#475a2a','#26331a','#3a4b22'],cost:2e4,pt:0,st:{mag:1.05,cash:1.1},ab:'salvo',kit:'tank'},
+ {id:'fire',i:'🚒',n:['Fire Truck','Feuerwehr'],cab:['#ff9a9a','#e8262a','#8a0f14','#4d070a','#7a0c10'],cost:5e4,pt:0,st:{spd:1.08},ab:'hose',kit:'fire'},
+ {id:'dozer',i:'🚜',n:['Bulldozer','Planierraupe'],cab:['#ffe58a','#f2b100','#8f6a00','#4d3900','#7a5a00'],cost:1.2e5,pt:0,st:{cash:1.15},ab:'dash',kit:'dozer'},
+ {id:'garbage',i:'🗑️',n:['Garbage Hauler','Müllwagen'],cab:['#bfe6c8','#3fae6a','#1f6b3b','#0f3d21','#18552e'],cost:2.5e5,pt:0,st:{cash:1.2},ab:'compact',kit:'dozer'},
+ {id:'racer',i:'🏎️',n:['Neon Racer','Neon-Racer'],cab:['#ffb0f0','#ff2bd6','#8a0f78','#4a0840','#701064'],cost:5e5,pt:0,st:{spd:1.22},ab:'turbo',kit:'spikes'},
+ {id:'buggy',i:'🚙',n:['Desert Buggy','Wüsten-Buggy'],cab:['#ffe0a8','#f29c3d','#a35a12','#5c3208','#86480d'],cost:9e5,pt:0,st:{spd:1.15,mag:1.05},ab:'dash',kit:'monster'},
+ {id:'ice',i:'🧊',n:['Ice Breaker','Eisbrecher'],cab:['#e3f6ff','#7fd3ff','#2a86b8','#124a68','#1f6e96'],cost:1.8e6,pt:0,st:{mag:1.1},ab:'freeze',kit:'dozer'},
+ {id:'police',i:'🚔',n:['Interceptor','Abfangjäger'],cab:['#b8c8ff','#2f5bd6','#14307a','#0a1a47','#1d3fa0'],cost:3.5e6,pt:0,st:{spd:1.1,cash:1.1},ab:'siren',kit:'spikes'},
+ {id:'ufo',i:'🛸',n:['Space Ship','Raumschiff'],cab:['#e5d4ff','#a06bff','#5326b8','#2a1260','#431a94'],cost:8e6,pt:1,st:{mag:1.2,spd:1.1},ab:'gravity',kit:'ufo'},
+ {id:'gold',i:'🏆',n:['Golden Hauler','Goldtransporter'],cab:['#fffbd0','#ffe14d','#c99a00','#7a5a00','#a87c00'],cost:1.6e7,pt:1,st:{cash:1.4},ab:'rain',kit:'ufo'},
+ {id:'lava',i:'🌋',n:['Lava Rig','Lava-Rig'],cab:['#ffd0a0','#ff6a1a','#a32b00','#5c1500','#852000'],cost:3e7,pt:2,st:{spd:1.12,cash:1.2},ab:'flame',kit:'spikes'},
+ {id:'thunder',i:'⚡',n:['Thunder Truck','Donner-Truck'],cab:['#fffbb0','#ffe600','#8a7d00','#4a4300','#756a00'],cost:6e7,pt:2,st:{mag:1.15,spd:1.1},ab:'bolt',kit:'ufo'},
+ {id:'ghost',i:'👻',n:['Ghost Rig','Geister-Rig'],cab:['#f4f4ff','#b8bdd6','#6b7090','#343755','#555a78'],cost:1.2e8,pt:3,st:{spd:1.2,mag:1.1},ab:'shield',kit:'ufo'},
+ {id:'mecha',i:'🤖',n:['Mecha Walker','Mecha-Läufer'],cab:['#d4f0ff','#4fb3e8','#1d6a96','#0c3a52','#165578'],cost:2.5e8,pt:4,st:{mag:1.2,cash:1.3},ab:'quake',kit:'monster'},
+ {id:'cyber',i:'🦾',n:['Cyber Titan','Cyber-Titan'],cab:['#aefcff','#19d1e0','#0a7a85','#053f46','#0a5d66'],cost:5e8,pt:6,st:{spd:1.2,mag:1.25,cash:1.4},ab:'salvo',kit:'tank'},
+ {id:'dragon',i:'🐉',n:['Dragon Rig','Drachen-Rig'],cab:['#d8ffb0','#5fd13a','#2a7a14','#134008','#1f5c0f'],cost:1e9,pt:8,st:{spd:1.25,mag:1.3,cash:1.5},ab:'flame',kit:'spikes'},
+ {id:'omega',i:'💎',n:['Omega Prime','Omega Prime'],cab:['#ffffff','#ff7ad9','#7a2bd6','#2b0f66','#5b1fb0'],cost:3e9,pt:12,st:{spd:1.3,mag:1.35,cash:1.8,hold:1},ab:'gravity',kit:'ufo'}];
 const WN=['saw','missile','laser','ball','dbl'],WB={saw:3000,missile:8000,laser:15000,ball:5000,dbl:4000},WU={saw:3,missile:8,laser:12,ball:5,dbl:7};
 const xs=()=>save.x;
 if(!save.x)save.x={};
@@ -3043,7 +3076,6 @@ function useAb(){
 }
 const lightn=[];
 Object.assign(XL.en,{team:'TEAM',tHelp:'Helper Tractors',tHelpD:'Auto tractors & drones collect scrap and drop it in the crusher for you',tSpd:'Helper Speed',tSpdD:'Faster helper tractors',tPull:'Helper Power',tPullD:'Helpers tow bigger vehicles',puCharge:'OVERCHARGE MAGNET! x2 for 10s',puMelt:'INSTANT MELT!',puOpen:'GOLD SAFE OPENED!',drop:'LOAD DROPPED!'});
-Object.assign(XL.ar,{team:'الفريق',tHelp:'جرارات مساعدة',tHelpD:'جرارات ودرونات تجمع الخردة وترميها في المفرمة لحسابك',tSpd:'سرعة المساعدين',tSpdD:'جرارات أسرع',tPull:'قوة المساعدين',tPullD:'يسحبون مركبات أكبر',puCharge:'شحن فائق! مغناطيس مضاعف 10 ثوانٍ',puMelt:'صهر فوري!',puOpen:'انفتحت الخزنة الذهبية!',drop:'وقعت الحمولة!'});
 let helpers=[],pups=[],coinsA=[],overT=0,pupT=14;
 const hMaxL={n:8,spd:10,pull:10};
 const hCost=k=>{const h=xs().h,l=h[k],b={n:6000,spd:3500,pull:4500}[k];return Math.round(b*Math.pow(k==='n'?1.9:1.6,l)*zoneMul()/100)*100;};
@@ -3328,6 +3360,15 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 })();
+
+/* ===== final polish: input guards + auto font fitting ===== */
+document.addEventListener('selectstart',e=>{const t=e.target&&e.target.tagName;if(t!=='INPUT'&&t!=='TEXTAREA')e.preventDefault();});
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>e.preventDefault());
+(function(){const SEL='.btn,.buy,.pbtn,#langMenu button,#startLangs button,.chip,.row b,.ptitle,.xcard b,.tbtn';
+ function fit(){try{document.querySelectorAll(SEL).forEach(el=>{if(!el.clientWidth)return;const t=el.textContent;if(el._ft!==t){el._ft=t;el.style.fontSize='';}
+  if(el.scrollWidth>el.clientWidth+1){let fs=parseFloat(getComputedStyle(el).fontSize)||14;for(let i=0;i<10&&el.scrollWidth>el.clientWidth+1&&fs>8;i++){fs-=1;el.style.fontSize=fs+'px';}}});}catch(e){}}
+ setInterval(fit,500);})();
 </script>
 </body>
 </html>
