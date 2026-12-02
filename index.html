@@ -373,6 +373,16 @@ body.shopOpen #rcol{visibility:hidden}
 .xw2{margin:18px 0 14px!important;padding:0 8px;line-height:1.5;font-size:15px;flex:none}
 .xspin{margin:6px auto 12px!important;flex:none}
 @media(max-height:480px){.xwheel{width:176px!important;height:188px!important;margin:0 auto!important;transform:none!important}.xwheel canvas{width:176px!important;height:176px!important;margin-top:10px}.xptr{font-size:22px;top:-4px}.xw2{margin:12px 0 10px!important;font-size:13px}.xspin{font-size:18px!important;margin:4px auto 10px!important}}
+
+/* wheel v2: centered, sized by JS (--ws), row layout on short screens */
+.xwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;margin:auto 0;flex:none}
+.xwrap.row{flex-direction:row;gap:28px}
+.xwrap .xwheel{position:relative;width:var(--ws)!important;height:calc(var(--ws) + 16px)!important;margin:0!important;padding:0;transform:none!important;flex:none}
+.xwrap .xwheel canvas{position:absolute;left:0;top:16px;width:var(--ws)!important;height:var(--ws)!important;margin:0!important;display:block}
+.xwrap .xptr{top:0!important;left:50%;transform:translateX(-50%);font-size:26px;line-height:1;z-index:2}
+.xside{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.xwrap .xw2{margin:0!important;padding:0 8px;font-size:15px;line-height:1.4}
+.xwrap .xspin{margin:0!important;align-self:center;font-size:22px!important}
 </style>
 </head>
 <body translate="no" class="notranslate">
@@ -3216,7 +3226,8 @@ function renderHub(){
       h+='<div class="xcard"><div class="xic" style="background:linear-gradient(135deg,#5a6f8f,#232c3d)">'+({saw:'🪚',missile:'🚀',laser:'🔴',ball:'⚫',dbl:'🧲'}[k])+'</div><div class="xinfo"><b>'+T(k)+' <em>'+T('lvl')+' '+l+'</em></b><small>'+T(k+'D')+'</small><div class="pips">'+pips+'</div></div><button class="buy alt" data-x="buyw" data-k="'+k+'" '+(lk||l>=10||save.cash<c?'disabled':'')+'>'+(lk?T('need')+' '+WU[k]:l>=10?T('max'):'$'+fmtS(c))+'</button></div>';}}
   else if(tab==='team'){h+=teamHTML();}else if(tab==='quests'){const q=xq();for(const e of q.list){const ok=e.p>=e.n;h+='<div class="xcard"><div class="xic" style="background:linear-gradient(135deg,#2d7a4f,#12301f)">'+({crush:'🏭',props:'💥',cop:'🚓',rival:'🏁',boss:'👹',combo:'🔥'}[e.t])+'</div><div class="xinfo"><b>'+T('q_'+e.t).replace('{n}',e.n)+'</b><div class="xbar"><i style="width:'+Math.min(100,e.p/e.n*100)+'%"></i></div><small>'+Math.min(e.p,e.n)+'/'+e.n+' · $'+fmtS(Math.max(2000,rewardAmt()*3))+' + 🔩'+(e.t==='boss'?2:1)+'</small></div><button class="buy alt" data-x="claim" data-i="'+q.list.indexOf(e)+'" '+(!ok||e.c?'disabled':'')+'>'+(e.c?T('claimed'):T('claim'))+'</button></div>';}}
   else{const free=xs().wd!==dayStr(new Date()),n=(free?1:0)+xs().spins;
-    h+='<div class="xwheel"><div class="xptr">▼</div><canvas id="wcv" width="260" height="260" style="transform:rotate('+wheelRot+'deg)"></canvas></div><div class="xw2">'+(free?T('free'):T('next'))+' · '+T('spins')+': '+n+'</div><button class="playbtn xspin" data-x="spin" '+(n<=0||spinning?'disabled':'')+'>'+T('spin')+'</button>';}
+    {const land=VH()<520,ws=Math.max(130,Math.min(250,land?VH()-120:VH()-330,VW()-60));
+    h+='<div class="xwrap'+(land?' row':'')+'" style="--ws:'+ws+'px"><div class="xwheel"><div class="xptr">▼</div><canvas id="wcv" width="260" height="260" style="transform:rotate('+wheelRot+'deg)"></canvas></div><div class="xside"><div class="xw2">'+(free?T('free'):T('next'))+' · '+T('spins')+': '+n+'</div><button class="playbtn xspin" data-x="spin" '+(n<=0||spinning?'disabled':'')+'>'+T('spin')+'</button></div></div>';}}
   h+='</div></div>';hub.innerHTML=h;
   if(tab==='wheel')drawWheel();}
 function drawWheel(){const c=$('wcv');if(!c)return;const g=c.getContext('2d'),pz=xt('pz');g.clearRect(0,0,260,260);g.translate(130,130);
