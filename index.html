@@ -10,7 +10,6 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Magnet Chaos - Truck Smash Tycoon</title>
-<script async src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js" onerror="void 0"></script>
 <style>
 :root{--asphalt:#1d1a18;--hazard:#ffc400;--volt:#3fd0ff;--cash:#5cff8a;--rust:#c4562a;--steel:#8a9199;--ink:#f3ede2}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -473,51 +472,26 @@ const mod=(a,n)=>((a%n)+n)%n;
 const angDiff=(a,b)=>{let d=a-b;if(!isFinite(d))return 0;d=((d+Math.PI)%TAU+TAU)%TAU-Math.PI;return d;};
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 
-/* ================= PUBLISHER BRIDGE (no ad SDKs inside; hooks for later integration) =================
-   Integrators can define window.MCHooks={showInterstitial(cb),showRewarded(cb(ok)),onGameplayStart(),onGameplayStop()}
-   and call MCAnalytics.register(fn) to forward events to GameAnalytics / Facebook SDK (native plugin). */
+/* ================= AD-FREE REVIEW BUILD =================
+   No advertising SDKs, ad network scripts, interstitials, or rewarded ads.
+   All ad-related callbacks safely continue without displaying an advertisement. */
 let adActive=false,focusLost=false;
-const SHOW_COMMERCIAL=false,SHOW_REWARDED=false; /* rewarded buttons only appear when an ad system (PokiSDK / MCHooks) exists */
-const hasPoki=()=>!!(window.PokiSDK&&typeof window.PokiSDK.rewardedBreak==='function');
-const hasRewarded=()=>false; /* TEST PHASE: all rewarded-ad buttons hidden. Restore: !!(window.MCHooks&&typeof window.MCHooks.showRewarded==='function')||hasPoki() */
-/* Poki SDK safe wrapper: every call is try/catch so local / non-Poki hosting never errors */
-const poki={call(n){try{if(window.PokiSDK&&typeof PokiSDK[n]==='function')return PokiSDK[n]();}catch(e){}},
-  init(){let d=false;const fin=()=>{if(d)return;d=true;poki.call('gameLoadingFinished');};try{if(window.PokiSDK&&PokiSDK.init){PokiSDK.init().then(fin).catch(fin);setTimeout(fin,4000);}}catch(e){}}};
-addEventListener('load',()=>poki.init());
-function resumeAfterAd(){try{if(started&&!shopOpen&&!document.hidden)setPlaying(true);}catch(e){}}
+const SHOW_COMMERCIAL=false,SHOW_REWARDED=false;
+const hasPoki=()=>false;
+const hasRewarded=()=>false;
+const poki={call(){},init(){}};
 const Analytics=window.MCAnalytics={q:[],ad:[],
   track(n,p){const e={n:n,p:p||{},t:Date.now()};this.q.push(e);if(this.q.length>300)this.q.shift();
-    for(const f of this.ad){try{f(e);}catch(_){}}
+    for(const f of this.ad){try{f(e);}catch(_){} }
     try{window.dispatchEvent(new CustomEvent('mc:event',{detail:e}));}catch(_){}},
   register(fn){this.ad.push(fn);for(const e of this.q){try{fn(e);}catch(_){}}}};
 const bridge={
-  start(){poki.call('gameplayStart');try{window.MCHooks&&MCHooks.onGameplayStart&&MCHooks.onGameplayStart();}catch(e){}},
-  stop(){poki.call('gameplayStop');try{window.MCHooks&&MCHooks.onGameplayStop&&MCHooks.onGameplayStop();}catch(e){}},
-  rewarded(cb){
-    if(adActive)return;
-    if(!hasRewarded()){cb();return;}
-    adActive=true;setPlaying(false);refreshHold();
-    let fin=false;const done=ok=>{if(fin)return;fin=true;adActive=false;refreshHold();resumeAfterAd();if(ok)cb();};
-    setTimeout(()=>done(false),90000);
-    try{if(hasPoki()){PokiSDK.rewardedBreak().then(ok=>done(!!ok)).catch(()=>done(false));}else MCHooks.showRewarded(done);}catch(e){done(false);}
-  },
-  commercial(cb){
-    if(window.PokiSDK&&typeof PokiSDK.commercialBreak==='function'&&!adActive){
-      adActive=true;setPlaying(false);refreshHold();
-      let fin2=false;const done2=()=>{if(fin2)return;fin2=true;adActive=false;refreshHold();cb();resumeAfterAd();};
-      setTimeout(done2,90000);
-      try{PokiSDK.commercialBreak(()=>{adActive=true;refreshHold();}).then(done2).catch(done2);}catch(e){done2();}
-      return;
-    }
-    if(!SHOW_COMMERCIAL||!(window.MCHooks&&MCHooks.showInterstitial)){cb();return;}
-    if(adActive)return;
-    adActive=true;setPlaying(false);refreshHold();
-    let fin=false;const done=()=>{if(fin)return;fin=true;adActive=false;refreshHold();cb();resumeAfterAd();};
-    setTimeout(done,90000);
-    try{MCHooks.showInterstitial(done);}catch(e){done();}
-  }
+  start(){},
+  stop(){},
+  rewarded(cb){if(typeof cb==='function')cb();},
+  commercial(cb){if(typeof cb==='function')cb();}
 };
-
+function resumeAfterAd(){try{if(started&&!shopOpen&&!document.hidden)setPlaying(true);}catch(e){}}
 const LANGS=[['en','English'],['ar','العربية'],['es','Español'],['pt','Português'],['fr','Français']];
 const LCODE=['EN','AR','ES','PT','FR'];
 const isLang=c=>LANGS.some(l=>l[0]===c);
