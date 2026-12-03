@@ -476,9 +476,21 @@ const Analytics=window.MCAnalytics={q:[],ad:[],
 const bridge={
   start(){},
   stop(){},
-  rewarded(cb){if(typeof cb==='function')cb();},
-  commercial(cb){if(typeof cb==='function')cb();}
+  rewarded(cb){runAd('rewarded',cb);},
+  commercial(cb){runAd('commercial',cb);}
 };
+/* Ad hook: set window.MCAds.show(type) to call the ad SDK. It must return a Promise that settles when the ad closes
+   (rewarded: resolve true only if watched to the end). The game is frozen and muted until then. */
+function runAd(type,cb){
+  const done=()=>{if(typeof cb==='function')cb();};
+  if(adActive)return;
+  const A=window.MCAds;if(!A||typeof A.show!=='function'){done();return;}
+  adActive=true;for(const k in keys)keys[k]=false;joy.active=false;mouseDown=false;hideStick();setMagnet(false);setPlaying(false);refreshHold();
+  const end=ok=>{adActive=false;last=performance.now();refreshHold();if(type==='commercial'||ok===true)done();resumeAfterAd();};
+  let r;try{r=A.show(type);}catch(e){end(false);return;}
+  Promise.resolve(r).then(end,()=>end(false));
+}
+addEventListener('keydown',e=>{if(adActive){e.preventDefault();e.stopImmediatePropagation();}},true);
 function resumeAfterAd(){try{if(started&&!shopOpen&&!document.hidden)setPlaying(true);}catch(e){}}
 const LANGS=[['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch']];
 const LCODE=['EN','ES','PT','FR','DE'];
@@ -796,8 +808,11 @@ let popupOpen=false,popQ=[],popCur=null;
 const DAILY=[500,1000,2000,4000,8000,16000,32000];
 function grant(amt){save.cash+=amt;save.totalEarned+=amt;sfx('cha');haptic([25,30,25]);flash('92,255,138');try{spark(truck.x,truck.y,26,'#5cff8a',360);bills(truck.x,truck.y,18);}catch(e){}store();}
 function showPopup(o){
-  if(popupOpen){popQ.push(o);return;}
-  popupOpen=true;popCur=o;document.body.classList.add('popOpen');$('popup').classList.toggle('city',o.kind==='city');clearTimeout(o._to);o._to=setTimeout(()=>{if(popCur===o)closePopup(1);},15000);
+  if(popupOpen){
+    if(o.kind!=='city'||popCur.kind==='city'){popQ.push(o);return;}
+    clearTimeout(popCur._to);popQ.unshift(popCur);popupOpen=false; /* city welcome jumps ahead of daily/offline popups */
+  }
+  popupOpen=true;popCur=o;document.body.classList.add('popOpen');$('popup').classList.toggle('city',o.kind==='city');clearTimeout(o._to);if(o.kind!=='city')o._to=setTimeout(()=>{if(popCur===o)closePopup(1);},15000);
   const s=S();let h='';
   if(o.kind==='daily'){h+='<div class="pt">&#127873; '+s.dailyT+'</div><div class="days">';
     for(let i=0;i<7;i++)h+='<div class="dy'+(i+1===o.streak?' cur':i+1<o.streak?' done':'')+'"><small>'+s.day+' '+(i+1)+'</small><b>$'+fmtS(DAILY[i])+'</b></div>';
@@ -1220,7 +1235,7 @@ function addCash(amount,x,y,big){
 
 /* ================= INPUT ================= */
 function hideHint(){const hh=$('handHint');if(hh&&hh.style.display!=='none')hh.style.display='none';if(started)ftOnce('first_touch');if(started&&!shopOpen)firstIn=true;if(hintT>0||$('hint').style.opacity!=='0'){hintT=0;$('hint').style.opacity=0;}}
-function setPlaying(p){if(p===playing)return;playing=p;p?bridge.start():bridge.stop();}
+function setPlaying(p){if(adActive)p=false;if(p===playing)return;playing=p;p?bridge.start():bridge.stop();}
 let magManual=false;
 function applyMag(){const want=magManual||(AUTO_MAG&&(joy.active||objs.some(o=>o.held)));if(want===magnetOn)return;magnetOn=want;if(want)sfx('zap');else releaseAll();}
 function setMagnet(v){
@@ -3708,7 +3723,7 @@ let last=performance.now(),fpsAcc=0,fpsN=0;
 function frame(now){
   requestAnimationFrame(frame);
   let dt=(now-last)/1000;last=now;if(!(dt>0))dt=0.016;dt=Math.min(dt,0.05);
-  const paused=shopOpen||document.hidden||focusLost||adActive||!started;refreshHold();
+  const paused=shopOpen||document.hidden||focusLost||adActive||!started||(popupOpen&&popCur&&popCur.kind==='city');refreshHold();
   if(document.hidden)return;
   if(!paused){fpsAcc+=dt;fpsN++;if(fpsAcc>1){const avg=fpsAcc/fpsN;fpsAcc=0;fpsN=0;if(avg>0.0215&&quality>0.55){quality=Math.max(0.55,quality-0.1);resize();}}}
   if(!paused)update(dt);
